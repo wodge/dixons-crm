@@ -27,9 +27,10 @@ services:
       - traefik.enable=true
       - traefik.docker.network=web
       - traefik.http.routers.dixons-crm.rule=Host(`crm.dixonsfuneral.com`)
-      # Match these two lines to wabb's labels:
-      - traefik.http.routers.dixons-crm.entrypoints=websecure
-      - traefik.http.routers.dixons-crm.tls.certresolver=letsencrypt
+      # Entrypoint and cert resolver come from .env, as for wabb.
+      - traefik.http.routers.dixons-crm.entrypoints=${TRAEFIK_ENTRYPOINT}
+      - traefik.http.routers.dixons-crm.tls=true
+      - traefik.http.routers.dixons-crm.tls.certresolver=${TRAEFIK_CERTRESOLVER}
       - traefik.http.routers.dixons-crm.middlewares=dixons-crm-headers
       - traefik.http.middlewares.dixons-crm-headers.headers.customresponseheaders.X-Robots-Tag=noindex, nofollow
       - traefik.http.middlewares.dixons-crm-headers.headers.stsSeconds=31536000
