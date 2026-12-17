@@ -18,6 +18,7 @@ dependencies:
   - node.type.booking
   module:
   - datetime_range
+  - dixons_crm
   - file
   - options
 id: node.booking.default
@@ -25,13 +26,18 @@ targetEntityType: node
 bundle: booking
 mode: default
 content:
+  dixons_crm_booking_actions:
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
   field_funeral:
     type: entity_reference_label
     label: inline
     settings:
       link: true
     third_party_settings: {}
-    weight: 1
+    weight: 2
     region: content
   field_supplier:
     type: entity_reference_label
@@ -39,7 +45,7 @@ content:
     settings:
       link: true
     third_party_settings: {}
-    weight: 2
+    weight: 3
     region: content
   field_booking_time:
     type: daterange_default
@@ -49,14 +55,14 @@ content:
       format_type: medium
       separator: to
     third_party_settings: {}
-    weight: 3
+    weight: 4
     region: content
   field_booking_status:
     type: list_default
     label: inline
     settings: {}
     third_party_settings: {}
-    weight: 4
+    weight: 5
     region: content
   field_quantity:
     type: number_integer
@@ -65,7 +71,7 @@ content:
       thousand_separator: ''
       prefix_suffix: true
     third_party_settings: {}
-    weight: 5
+    weight: 6
     region: content
   field_pickup:
     type: string
@@ -73,7 +79,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {}
-    weight: 6
+    weight: 7
     region: content
   field_dropoff:
     type: string
@@ -81,7 +87,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {}
-    weight: 7
+    weight: 8
     region: content
   field_supplier_ref:
     type: string
@@ -89,7 +95,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {}
-    weight: 8
+    weight: 9
     region: content
   field_cost:
     type: number_decimal
@@ -100,7 +106,7 @@ content:
       scale: 2
       prefix_suffix: true
     third_party_settings: {}
-    weight: 9
+    weight: 10
     region: content
   field_disbursement:
     type: boolean
@@ -110,7 +116,7 @@ content:
       format_custom_false: ''
       format_custom_true: ''
     third_party_settings: {}
-    weight: 10
+    weight: 11
     region: content
   field_confirmation:
     type: file_default
@@ -118,21 +124,21 @@ content:
     settings:
       use_description_as_link_text: true
     third_party_settings: {}
-    weight: 11
+    weight: 12
     region: content
   field_print_notes:
     type: basic_string
     label: above
     settings: {}
     third_party_settings: {}
-    weight: 12
+    weight: 13
     region: content
   field_staff_notes:
     type: basic_string
     label: above
     settings: {}
     third_party_settings: {}
-    weight: 13
+    weight: 14
     region: content
 hidden:
   links: true

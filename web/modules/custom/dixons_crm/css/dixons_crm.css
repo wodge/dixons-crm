@@ -315,3 +315,48 @@ tr.dixons-row--cancelled td {
   z-index: 2;
   margin: var(--drupal-displace-offset-top, 0) 0 calc(-1 * var(--drupal-displace-offset-top, 0)) var(--drupal-displace-offset-left, 0);
 }
+
+/* ---------- Logo in the nav bar ---------- */
+.dixons-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.dixons-nav__brand img {
+  height: 2.6rem;
+  width: auto;
+}
+.dixons-nav__brand span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  color: #0b1f73;
+}
+@media (max-width: 48rem) {
+  .dixons-nav__brand span { display: none; }
+}
+
+/* ---------- Diary, contacts ---------- */
+.dixons-day h2 {
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--dx-line);
+}
+.dixons-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0 0 1rem;
+}
+.dixons-search input[type="search"] {
+  min-width: 18rem;
+  font-size: 1rem;
+}
+.dixons-search .button {
+  margin: 0;
+}
+.dixons-plain-list ul,
+ul.dixons-plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

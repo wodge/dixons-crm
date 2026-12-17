@@ -99,6 +99,20 @@ function dixons_crm_entity_extra_field_info(): array {
       'visible' => TRUE,
     ],
   ];
+  $extra['node']['contact']['display'] = [
+    'dixons_crm_contact_funerals' => [
+      'label' => t('Funerals'),
+      'weight' => -10,
+      'visible' => TRUE,
+    ],
+  ];
+  $extra['node']['booking']['display'] = [
+    'dixons_crm_booking_actions' => [
+      'label' => t('Back to funeral, edit and call buttons'),
+      'weight' => -20,
+      'visible' => TRUE,
+    ],
+  ];
   $extra['node']['supplier']['display'] = [
     'dixons_crm_supplier_bookings' => [
       'label' => t('Upcoming bookings'),
@@ -238,6 +252,105 @@ function dixons_crm_node_view(array &$build, EntityInterface $node, EntityViewDi
         '#cache' => $cache,
       ];
     }
+  }
+
+  if ($node->bundle() === 'contact' && $display->getComponent('dixons_crm_contact_funerals')) {
+    $build['#attached']['library'][] = 'dixons_crm/crm';
+    $rows = [];
+    foreach ($info->funeralsForContact($node) as $case) {
+      $date = $case->get('field_funeral_date')->date?->getTimestamp();
+      $rows[] = [
+        ['data' => dixons_crm_when_cell($info, $date, NULL)],
+        ['data' => ['#type' => 'inline_template', '#template' => '<strong class="dixons-name">{{ link }}</strong>', '#context' => ['link' => $case->toLink()]]],
+        ['data' => dixons_crm_pill($info->listLabel($case, 'field_case_status'), (string) $case->get('field_case_status')->value)],
+        ['data' => [
+          '#type' => 'link',
+          '#title' => t('Open'),
+          '#url' => $case->toUrl(),
+          '#attributes' => ['class' => ['button', 'button--small']],
+        ]],
+      ];
+    }
+    $build['dixons_crm_contact_funerals'] = [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['dixons-section']],
+      'actions' => [
+        '#theme' => 'links',
+        '#attributes' => ['class' => ['dixons-actions']],
+        '#links' => array_filter([
+          'phone' => $node->get('field_phone')->isEmpty() ? NULL : [
+            'title' => t('Call @phone', ['@phone' => $node->get('field_phone')->value]),
+            'url' => Url::fromUri('tel:' . preg_replace('/[^0-9+]/', '', (string) $node->get('field_phone')->value)),
+            'attributes' => ['class' => ['button', 'button--primary', 'button--small']],
+          ],
+          'edit' => [
+            'title' => t('Edit contact'),
+            'url' => $node->toUrl('edit-form'),
+            'attributes' => ['class' => ['button', 'button--small']],
+          ],
+        ]),
+      ],
+      'heading' => ['#type' => 'html_tag', '#tag' => 'h2', '#value' => t('Funerals')],
+      'table' => [
+        '#type' => 'table',
+        '#header' => [t('Date'), t('Funeral'), t('Status'), ''],
+        '#rows' => $rows,
+        '#empty' => t('Not connected to a funeral yet. Add them under "Family and contacts" on a funeral.'),
+        '#attributes' => ['class' => ['dixons-table']],
+      ],
+      '#weight' => $display->getComponent('dixons_crm_contact_funerals')['weight'],
+      '#cache' => $cache,
+    ];
+  }
+
+  if ($node->bundle() === 'booking' && $display->getComponent('dixons_crm_booking_actions')) {
+    $build['#attached']['library'][] = 'dixons_crm/crm';
+    $case = $node->get('field_funeral')->entity;
+    $supplier = $node->get('field_supplier')->entity;
+    $phone = (string) ($supplier?->get('field_phone')->value ?? '');
+    $time = $node->get('field_booking_time')->first();
+    $build['dixons_crm_booking_actions'] = [
+      '#type' => 'container',
+      '#weight' => $display->getComponent('dixons_crm_booking_actions')['weight'],
+      'summary' => [
+        '#type' => 'container',
+        '#attributes' => ['class' => ['dixons-summary']],
+        'pill' => dixons_crm_pill($info->listLabel($node, 'field_booking_status'), (string) $node->get('field_booking_status')->value),
+        'when' => [
+          '#type' => 'html_tag',
+          '#tag' => 'span',
+          '#value' => $info->formatRange($time?->start_date?->getTimestamp(), $time?->end_date?->getTimestamp(), 'l j F') ?: t('Time to be confirmed'),
+          '#attributes' => ['class' => ['dixons-summary__date']],
+        ],
+      ],
+      'actions' => [
+        '#theme' => 'links',
+        '#attributes' => ['class' => ['dixons-actions']],
+        '#links' => array_filter([
+          'back' => $case ? [
+            'title' => t('← Back to @name', ['@name' => $case->label()]),
+            'url' => $case->toUrl(),
+            'attributes' => ['class' => ['button', 'button--primary', 'button--small']],
+          ] : NULL,
+          'edit' => [
+            'title' => t('Edit booking'),
+            'url' => $node->toUrl('edit-form', $case ? ['query' => ['destination' => $case->toUrl()->toString()]] : []),
+            'attributes' => ['class' => ['button', 'button--small']],
+          ],
+          'call' => $phone ? [
+            'title' => t('Call @supplier (@phone)', ['@supplier' => $supplier->label(), '@phone' => $phone]),
+            'url' => Url::fromUri('tel:' . preg_replace('/[^0-9+]/', '', $phone)),
+            'attributes' => ['class' => ['button', 'button--small']],
+          ] : NULL,
+          'supplier' => $supplier ? [
+            'title' => t('Supplier details'),
+            'url' => $supplier->toUrl(),
+            'attributes' => ['class' => ['button', 'button--small']],
+          ] : NULL,
+        ]),
+      ],
+      '#cache' => $cache,
+    ];
   }
 
   if ($node->bundle() === 'supplier' && $display->getComponent('dixons_crm_supplier_bookings')) {
@@ -529,7 +642,8 @@ function dixons_crm_theme(): array {
         'rows' => [],
         'bookings' => [],
         'wishes' => '',
-        'printed' => '',
+        'printed_at' => '',
+        'logo' => '',
       ],
     ],
   ];
@@ -572,10 +686,12 @@ function dixons_crm_page_top(array &$page_top): void {
     '#attributes' => ['class' => ['dixons-nav']],
     '#attached' => ['library' => ['dixons_crm/crm']],
     'brand' => [
-      '#type' => 'link',
-      '#title' => t('Dixons'),
-      '#url' => Url::fromRoute('dixons_crm.dashboard'),
-      '#attributes' => ['class' => ['dixons-nav__brand']],
+      '#type' => 'inline_template',
+      '#template' => '<a class="dixons-nav__brand" href="{{ url }}"><img src="{{ logo }}" alt="" width="46" height="43"><span>Dixon’s Funeral Service</span></a>',
+      '#context' => [
+        'url' => Url::fromRoute('dixons_crm.dashboard')->toString(),
+        'logo' => \Drupal::service('file_url_generator')->generateString(\Drupal::service('extension.list.module')->getPath('dixons_crm') . '/images/dixons-crest.svg'),
+      ],
     ],
     'links' => [
       '#theme' => 'links',
@@ -583,6 +699,8 @@ function dixons_crm_page_top(array &$page_top): void {
       '#links' => [
         'funerals' => $link((string) t('Funerals'), Url::fromRoute('dixons_crm.dashboard'), [], $current === 'dixons_crm.dashboard'),
         'chase' => $link($chase ? (string) t('To chase (@n)', ['@n' => $chase]) : (string) t('To chase'), Url::fromRoute('dixons_crm.chase'), $chase ? ['has-count'] : [], $current === 'dixons_crm.chase'),
+        'diary' => $link((string) t('Diary'), Url::fromRoute('dixons_crm.diary'), [], $current === 'dixons_crm.diary'),
+        'contacts' => $link((string) t('Contacts'), Url::fromRoute('dixons_crm.contacts'), [], $current === 'dixons_crm.contacts'),
         'suppliers' => $link((string) t('Suppliers'), Url::fromRoute('dixons_crm.suppliers'), [], $current === 'dixons_crm.suppliers'),
       ],
     ],

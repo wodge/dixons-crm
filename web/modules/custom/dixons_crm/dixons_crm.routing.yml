@@ -47,3 +47,19 @@ dixons_crm.driver_sheet_pdf:
     parameters:
       node:
         type: entity:node
+
+dixons_crm.diary:
+  path: '/crm/diary'
+  defaults:
+    _controller: '\Drupal\dixons_crm\Controller\DashboardController::diary'
+    _title: 'Diary'
+  requirements:
+    _permission: 'access dixons crm'
+
+dixons_crm.contacts:
+  path: '/crm/contacts'
+  defaults:
+    _controller: '\Drupal\dixons_crm\Controller\DashboardController::contacts'
+    _title: 'Contacts'
+  requirements:
+    _permission: 'access dixons crm'

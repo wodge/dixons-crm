@@ -18,6 +18,7 @@ dependencies:
   - node.type.booking
   module:
   - datetime_range
+  - dixons_crm
   - file
   - options
 id: node.booking.default
@@ -42,7 +43,7 @@ content:
     settings: {}
     third_party_settings: {}
   field_booking_time:
-    type: daterange_default
+    type: dixons_daterange
     weight: 3
     region: content
     settings: {}

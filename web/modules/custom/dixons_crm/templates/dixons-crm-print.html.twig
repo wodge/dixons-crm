@@ -14,7 +14,9 @@
  * - rows: timeline rows {when, what, who, phone, where, notes, status}.
  * - bookings: list of {what, who, phone, status, ref} (itinerary only).
  * - wishes: family wishes text (itinerary only).
- * - printed: date and time printed.
+ * - printed_at: date and time printed. (Not "printed": #printed is reserved
+ *   by the render system and would stop the template rendering at all.)
+ * - logo: data URI of the Dixons logo (PNG).
  */
 #}
 <!DOCTYPE html>
@@ -25,9 +27,12 @@
 <style>
   @page { margin: 18mm 15mm 20mm 15mm; }
   body { font-family: "DejaVu Sans", sans-serif; font-size: 10pt; color: #1a1a1a; }
-  header { border-bottom: 2px solid #2b2b2b; padding-bottom: 6px; margin-bottom: 12px; }
+  header { border-bottom: 2px solid #0b1f73; padding-bottom: 6px; margin-bottom: 12px; }
   .firm { font-size: 9pt; letter-spacing: 0.08em; text-transform: uppercase; color: #555; }
-  h1 { font-size: 18pt; margin: 2px 0 0; }
+  h1 { font-size: 18pt; margin: 2px 0 0; color: #0b1f73; }
+  .masthead td { padding: 0; vertical-align: bottom; }
+  .masthead .logo { text-align: right; width: 40mm; }
+  .masthead .logo img { width: 38mm; }
   h2 { font-size: 11pt; margin: 16px 0 6px; padding-bottom: 2px; border-bottom: 1px solid #bbb; }
   table { width: 100%; border-collapse: collapse; }
   th, td { text-align: left; vertical-align: top; padding: 4px 6px; }
@@ -40,16 +45,25 @@
   .muted { color: #777; }
   .driver .grid td { font-size: 11pt; }
   .driver .when { font-size: 12pt; }
+  /* Keep each heading with its content: no orphaned headings. */
+  .keep { page-break-inside: avoid; }
+  h2 { page-break-after: avoid; }
+  tr { page-break-inside: avoid; }
   footer { position: fixed; bottom: -12mm; left: 0; right: 0; font-size: 8pt; color: #777; }
 </style>
 </head>
 <body class="{{ driver ? 'driver' : 'itinerary' }}">
 
-<footer>Dixons Funeral Service · {{ heading }} · Printed {{ printed }} · Confidential</footer>
+<footer>Dixon’s Funeral Service · {{ heading }} · Printed {{ printed_at }} · Confidential</footer>
 
 <header>
-  <div class="firm">Dixons Funeral Service</div>
-  <h1>{{ heading }}</h1>
+  <table class="masthead"><tr>
+    <td>
+      <div class="firm">Dixon’s Funeral Service</div>
+      <h1>{{ heading }}</h1>
+    </td>
+    {% if logo %}<td class="logo"><img src="{{ logo }}" alt="Dixon’s Funeral Service"></td>{% endif %}
+  </tr></table>
 </header>
 
 <table class="summary">
@@ -94,6 +108,7 @@
 {% endif %}
 
 {% if bookings %}
+<div class="keep">
   <h2>Bookings</h2>
   <table class="grid">
     <tr><th>What</th><th>Supplier</th><th>Phone</th><th>Status</th><th>Ref</th></tr>
@@ -101,11 +116,14 @@
       <tr><td>{{ b.what }}</td><td>{{ b.who }}</td><td>{{ b.phone }}</td><td>{{ b.status }}</td><td>{{ b.ref }}</td></tr>
     {% endfor %}
   </table>
+</div>
 {% endif %}
 
 {% if wishes %}
+<div class="keep">
   <h2>Family wishes</h2>
   <p>{{ wishes|nl2br }}</p>
+</div>
 {% endif %}
 
 </body>

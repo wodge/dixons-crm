@@ -1,0 +1,15 @@
+.git
+.ddev
+.env
+data
+backups
+vendor
+web/core
+web/modules/contrib
+web/themes/contrib
+web/profiles/contrib
+web/sites/default/files
+web/sites/default/settings*.php
+private
+*.sql
+*.sql.gz

@@ -36,3 +36,32 @@ function dixons_crm_requirements(string $phase): array {
 
   return $requirements;
 }
+
+/**
+ * Switch CRM date fields to the AJAX-safe Dixons date widgets.
+ */
+function dixons_crm_update_11001(): string {
+  $map = ['datetime_default' => 'dixons_datetime', 'daterange_default' => 'dixons_daterange'];
+  $changed = 0;
+  $storage = \Drupal::entityTypeManager()->getStorage('entity_form_display');
+  foreach ($storage->loadMultiple() as $display) {
+    /** @var \Drupal\Core\Entity\Display\EntityFormDisplayInterface $display */
+    $bundle = $display->getTargetBundle();
+    if (!in_array($bundle, ['funeral_case', 'contact', 'supplier', 'booking', 'itinerary_item'], TRUE)) {
+      continue;
+    }
+    $dirty = FALSE;
+    foreach ($display->getComponents() as $name => $component) {
+      if (isset($component['type'], $map[$component['type']])) {
+        $component['type'] = $map[$component['type']];
+        $display->setComponent($name, $component);
+        $dirty = TRUE;
+      }
+    }
+    if ($dirty) {
+      $display->save();
+      $changed++;
+    }
+  }
+  return (string) t('Switched @n form displays to the Dixons date widgets.', ['@n' => $changed]);
+}

@@ -9,13 +9,14 @@ dependencies:
   - paragraphs.paragraphs_type.itinerary_item
   module:
   - datetime
+  - dixons_crm
 id: paragraph.itinerary_item.default
 targetEntityType: paragraph
 bundle: itinerary_item
 mode: default
 content:
   field_item_time:
-    type: datetime_default
+    type: dixons_datetime
     weight: 1
     region: content
     settings: {}

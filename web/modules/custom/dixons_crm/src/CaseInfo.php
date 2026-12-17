@@ -82,6 +82,44 @@ class CaseInfo {
   }
 
   /**
+   * Funerals a contact is connected to, most recent first.
+   *
+   * @return \Drupal\node\NodeInterface[]
+   */
+  public function funeralsForContact(NodeInterface $contact): array {
+    if ($contact->isNew()) {
+      return [];
+    }
+    $ids = $this->nodeStorage()->getQuery()
+      ->accessCheck(TRUE)
+      ->condition('type', 'funeral_case')
+      ->condition('field_contacts', $contact->id())
+      ->sort('field_funeral_date.value', 'DESC')
+      ->execute();
+    return $this->nodeStorage()->loadMultiple($ids);
+  }
+
+  /**
+   * Live bookings starting between two timestamps, earliest first.
+   *
+   * @return \Drupal\node\NodeInterface[]
+   */
+  public function bookingsBetween(int $from, int $to): array {
+    $fmt = fn(int $ts) => (new \DateTimeImmutable('@' . $ts))
+      ->setTimezone(new \DateTimeZone(DateTimeItemInterface::STORAGE_TIMEZONE))
+      ->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT);
+    $ids = $this->nodeStorage()->getQuery()
+      ->accessCheck(TRUE)
+      ->condition('type', 'booking')
+      ->condition('field_booking_status', 'cancelled', '<>')
+      ->condition('field_booking_time.value', $fmt($from), '>=')
+      ->condition('field_booking_time.value', $fmt($to), '<')
+      ->sort('field_booking_time.value')
+      ->execute();
+    return $this->nodeStorage()->loadMultiple($ids);
+  }
+
+  /**
    * Other live bookings for the same one-at-a-time supplier that overlap.
    *
    * @return \Drupal\node\NodeInterface[]

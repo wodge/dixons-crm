@@ -194,6 +194,141 @@ class DashboardController extends ControllerBase {
   }
 
   /**
+   * /crm/diary – every live booking for the next fortnight, day by day.
+   */
+  public function diary(Request $request): array {
+    $days = max(1, min(90, (int) ($request->query->get('days') ?: 14)));
+    $tz = new \DateTimeZone(date_default_timezone_get());
+    $today = new \DateTimeImmutable('today', $tz);
+    $bookings = $this->caseInfo->bookingsBetween($today->getTimestamp(), $today->modify("+$days days")->getTimestamp());
+
+    $by_day = [];
+    foreach ($bookings as $booking) {
+      $time = $booking->get('field_booking_time')->first();
+      $start = $time?->start_date?->getTimestamp();
+      $supplier = $booking->get('field_supplier')->entity;
+      $by_day[$this->caseInfo->format($start, 'Y-m-d')][] = [
+        'data' => [
+          ['data' => dixons_crm_when_cell($this->caseInfo, $start, $time?->end_date?->getTimestamp())],
+          ['data' => [
+            '#type' => 'inline_template',
+            '#template' => '<strong>{{ what }}</strong>{% if qty > 1 %} × {{ qty }}{% endif %}<div class="dixons-muted">{{ supplier }}</div>',
+            '#context' => [
+              'what' => $this->caseInfo->supplierTypeLabel($booking),
+              'qty' => (int) $booking->get('field_quantity')->value,
+              'supplier' => $supplier instanceof NodeInterface ? $supplier->toLink() : '',
+            ],
+          ]],
+          $booking->get('field_funeral')->entity?->toLink() ?? '',
+          implode(' → ', array_filter([$booking->get('field_pickup')->value, $booking->get('field_dropoff')->value])),
+          ['data' => dixons_crm_pill($this->caseInfo->listLabel($booking, 'field_booking_status'), (string) $booking->get('field_booking_status')->value)],
+          ['data' => [
+            '#type' => 'link',
+            '#title' => $this->t('Open'),
+            '#url' => $booking->toUrl(),
+            '#attributes' => ['class' => ['button', 'button--extrasmall']],
+          ]],
+        ],
+        'class' => ['dixons-row--' . $booking->get('field_booking_status')->value],
+      ];
+    }
+
+    $build = [
+      '#attached' => ['library' => ['dixons_crm/crm']],
+      'range' => [
+        '#theme' => 'links',
+        '#attributes' => ['class' => ['dixons-tabs']],
+        '#links' => [
+          'week' => ['title' => $this->t('Next 7 days'), 'url' => Url::fromRoute('dixons_crm.diary', [], ['query' => ['days' => 7]]), 'attributes' => ['class' => $days === 7 ? ['is-current'] : []]],
+          'fortnight' => ['title' => $this->t('Next 14 days'), 'url' => Url::fromRoute('dixons_crm.diary'), 'attributes' => ['class' => $days === 14 ? ['is-current'] : []]],
+          'month' => ['title' => $this->t('Next 30 days'), 'url' => Url::fromRoute('dixons_crm.diary', [], ['query' => ['days' => 30]]), 'attributes' => ['class' => $days === 30 ? ['is-current'] : []]],
+        ],
+      ],
+      '#cache' => [
+        'tags' => ['node_list'],
+        'contexts' => ['url.query_args', 'user.permissions', 'timezone'],
+        'max-age' => 3600,
+      ],
+    ];
+    if (!$by_day) {
+      $build['empty'] = ['#markup' => '<p class="dixons-intro">' . $this->t('Nothing booked in this period.') . '</p>'];
+    }
+    foreach ($by_day as $ymd => $rows) {
+      $day = new \DateTimeImmutable($ymd, $tz);
+      $diff = (int) $today->diff($day)->format('%r%a');
+      $label = $this->caseInfo->format($day->getTimestamp(), 'l j F');
+      $build['day_' . $ymd] = [
+        '#type' => 'container',
+        '#attributes' => ['class' => ['dixons-section', 'dixons-day']],
+        'heading' => [
+          '#type' => 'html_tag',
+          '#tag' => 'h2',
+          '#value' => match ($diff) {
+            0 => $this->t('Today · @date', ['@date' => $label]),
+            1 => $this->t('Tomorrow · @date', ['@date' => $label]),
+            default => $label,
+          },
+        ],
+        'table' => [
+          '#type' => 'table',
+          '#header' => [$this->t('Time'), $this->t('What and who'), $this->t('Funeral'), $this->t('Where'), $this->t('Status'), ''],
+          '#rows' => $rows,
+          '#attributes' => ['class' => ['dixons-table']],
+        ],
+      ];
+    }
+    return $build;
+  }
+
+  /**
+   * /crm/contacts – searchable list of family and other contacts.
+   */
+  public function contacts(Request $request): array {
+    $q = trim((string) $request->query->get('q', ''));
+    $storage = $this->entityTypeManager()->getStorage('node');
+    $query = $storage->getQuery()
+      ->accessCheck(TRUE)
+      ->condition('type', 'contact')
+      ->sort('title')
+      ->pager(50);
+    if ($q !== '') {
+      $query->condition('title', $q, 'CONTAINS');
+    }
+    $rows = [];
+    foreach ($storage->loadMultiple($query->execute()) as $contact) {
+      /** @var \Drupal\node\NodeInterface $contact */
+      $phone = (string) $contact->get('field_phone')->value;
+      $funerals = array_map(fn(NodeInterface $c) => $c->toLink()->toRenderable(), $this->caseInfo->funeralsForContact($contact));
+      $rows[] = [
+        ['data' => ['#type' => 'inline_template', '#template' => '<strong class="dixons-name">{{ link }}</strong>{% if main %} <span class="dixons-pill dixons-pill--enquiry">Main contact</span>{% endif %}', '#context' => ['link' => $contact->toLink(), 'main' => (bool) $contact->get('field_main_contact')->value]]],
+        $contact->get('field_relationship')->value,
+        ['data' => $phone ? ['#type' => 'link', '#title' => $phone, '#url' => Url::fromUri('tel:' . preg_replace('/[^0-9+]/', '', $phone))] : ['#markup' => '']],
+        ['data' => $funerals ? ['#theme' => 'item_list', '#items' => $funerals, '#attributes' => ['class' => ['dixons-plain-list']]] : ['#markup' => '']],
+      ];
+    }
+    return [
+      '#attached' => ['library' => ['dixons_crm/crm']],
+      'search' => [
+        '#type' => 'inline_template',
+        '#template' => '<form class="dixons-search" method="get" action="{{ action }}"><label for="dixons-q" class="visually-hidden">Search contacts</label><input id="dixons-q" class="form-element" type="search" name="q" value="{{ q }}" placeholder="Search by name"><button class="button button--primary" type="submit">Search</button>{% if q %}<a class="button" href="{{ action }}">Clear</a>{% endif %}</form>',
+        '#context' => ['action' => Url::fromRoute('dixons_crm.contacts')->toString(), 'q' => $q],
+      ],
+      'table' => [
+        '#type' => 'table',
+        '#header' => [$this->t('Name'), $this->t('Relationship'), $this->t('Phone'), $this->t('Funerals')],
+        '#rows' => $rows,
+        '#empty' => $q !== '' ? $this->t('No contacts match “@q”.', ['@q' => $q]) : $this->t('No contacts yet. They are added on the funeral form, under "Family and contacts".'),
+        '#attributes' => ['class' => ['dixons-table']],
+      ],
+      'pager' => ['#type' => 'pager'],
+      '#cache' => [
+        'tags' => ['node_list'],
+        'contexts' => ['url.query_args', 'user.permissions'],
+      ],
+    ];
+  }
+
+  /**
    * /crm/suppliers – everyone Dixons book, grouped by type.
    */
   public function suppliers(): array {

@@ -72,9 +72,18 @@ class PrintController extends ControllerBase {
       ], $this->caseInfo->timeline($case, $driver)),
       '#bookings' => $driver ? [] : $this->bookingSummary($case),
       '#wishes' => $driver ? '' : (string) $case->get('field_family_wishes')->value,
-      '#printed' => $this->caseInfo->format(\Drupal::time()->getRequestTime(), 'j M Y H:i'),
+      '#printed_at' => $this->caseInfo->format(\Drupal::time()->getRequestTime(), 'j M Y H:i'),
+      '#logo' => $this->logoDataUri(),
     ];
     $html = (string) $this->renderer->renderInIsolation($build);
+    if (trim(strip_tags($html)) === '') {
+      return new Response('The itinerary template rendered nothing. Check the dixons_crm_print template and clear caches.', 500, ['Content-Type' => 'text/plain']);
+    }
+    // ?html=1 shows the page Dompdf is given: handy for checking the layout,
+    // and a fallback for printing straight from the browser.
+    if (\Drupal::request()->query->get('html')) {
+      return new Response($html, 200, ['Content-Type' => 'text/html; charset=UTF-8', 'Cache-Control' => 'private, no-store']);
+    }
 
     $options = new Options();
     $options->set('isRemoteEnabled', FALSE);
@@ -93,6 +102,14 @@ class PrintController extends ControllerBase {
       'Content-Disposition' => 'inline; filename="' . $filename . '"',
       'Cache-Control' => 'private, no-store',
     ]);
+  }
+
+  /**
+   * The Dixons logo, embedded so Dompdf needn't read files from disk.
+   */
+  protected function logoDataUri(): string {
+    $file = \Drupal::service('extension.list.module')->getPath('dixons_crm') . '/images/dixons-logo.png';
+    return is_readable($file) ? 'data:image/png;base64,' . base64_encode(file_get_contents($file)) : '';
   }
 
   /**

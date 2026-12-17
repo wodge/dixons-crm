@@ -6,3 +6,9 @@
 /web/sites/*/files/
 /web/sites/*/settings*.php
 /private/
+# Server-only (add to .gitignore)
+/.env
+/data/
+/backups/
+*.sql
+*.sql.gz
