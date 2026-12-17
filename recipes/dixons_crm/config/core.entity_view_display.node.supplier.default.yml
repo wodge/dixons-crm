@@ -1,0 +1,84 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.supplier.field_address
+  - field.field.node.supplier.field_booking_notes
+  - field.field.node.supplier.field_check_clashes
+  - field.field.node.supplier.field_email
+  - field.field.node.supplier.field_in_house
+  - field.field.node.supplier.field_phone
+  - field.field.node.supplier.field_supplier_type
+  - node.type.supplier
+  module:
+  - dixons_crm
+  - options
+  - telephone
+id: node.supplier.default
+targetEntityType: node
+bundle: supplier
+mode: default
+content:
+  dixons_crm_supplier_bookings:
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_supplier_type:
+    type: list_default
+    label: inline
+    settings: {}
+    third_party_settings: {}
+    weight: 2
+    region: content
+  field_in_house:
+    type: boolean
+    label: inline
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {}
+    weight: 3
+    region: content
+  field_check_clashes:
+    type: boolean
+    label: inline
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {}
+    weight: 4
+    region: content
+  field_phone:
+    type: telephone_link
+    label: inline
+    settings:
+      title: ''
+    third_party_settings: {}
+    weight: 5
+    region: content
+  field_email:
+    type: email_mailto
+    label: inline
+    settings: {}
+    third_party_settings: {}
+    weight: 6
+    region: content
+  field_address:
+    type: basic_string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 7
+    region: content
+  field_booking_notes:
+    type: basic_string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 8
+    region: content
+hidden:
+  links: true

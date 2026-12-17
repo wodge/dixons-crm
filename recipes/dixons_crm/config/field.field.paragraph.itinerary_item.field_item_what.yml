@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.paragraph.field_item_what
+  - paragraphs.paragraphs_type.itinerary_item
+id: paragraph.itinerary_item.field_item_what
+field_name: field_item_what
+entity_type: paragraph
+bundle: itinerary_item
+label: What happens
+description: ''
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.paragraph.field_item_time
+  - paragraphs.paragraphs_type.itinerary_item
+  module:
+  - datetime
+id: paragraph.itinerary_item.field_item_time
+field_name: field_item_time
+entity_type: paragraph
+bundle: itinerary_item
+label: Time
+description: ''
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: datetime

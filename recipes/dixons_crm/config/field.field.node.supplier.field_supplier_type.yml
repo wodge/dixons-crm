@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_supplier_type
+  - node.type.supplier
+  module:
+  - options
+id: node.supplier.field_supplier_type
+field_name: field_supplier_type
+entity_type: node
+bundle: supplier
+label: Type
+description: ''
+required: true
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

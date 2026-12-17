@@ -1,0 +1,10 @@
+name: 'Dixons CRM'
+type: module
+description: 'Dashboard, outstanding-items checks, booking clash detection and printable itineraries for the Dixons funeral CRM.'
+package: Dixons
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:options
+  - drupal:datetime
+  - drupal:datetime_range

@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_family_wishes
+  - node.type.funeral_case
+id: node.funeral_case.field_family_wishes
+field_name: field_family_wishes
+entity_type: node
+bundle: funeral_case
+label: Family wishes
+description: Prints on the itinerary.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

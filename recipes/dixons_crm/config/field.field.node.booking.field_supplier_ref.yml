@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_supplier_ref
+  - node.type.booking
+id: node.booking.field_supplier_ref
+field_name: field_supplier_ref
+entity_type: node
+bundle: booking
+label: Supplier's reference
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

@@ -1,0 +1,4 @@
+access dixons crm:
+  title: 'Use the Dixons CRM'
+  description: 'View and work with funerals, contacts, suppliers and bookings. Without this, CRM content is hidden even from logged-in users.'
+  restrict access: true

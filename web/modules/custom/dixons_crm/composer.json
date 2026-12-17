@@ -1,0 +1,9 @@
+{
+    "name": "drupal/dixons_crm",
+    "type": "drupal-custom-module",
+    "description": "Dixons funeral CRM helpers.",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "dompdf/dompdf": "^3.0"
+    }
+}

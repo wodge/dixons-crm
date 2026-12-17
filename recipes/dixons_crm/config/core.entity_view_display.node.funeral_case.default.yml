@@ -1,0 +1,179 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.funeral_case.field_address
+  - field.field.node.funeral_case.field_arranger
+  - field.field.node.funeral_case.field_attachments
+  - field.field.node.funeral_case.field_bookings
+  - field.field.node.funeral_case.field_case_ref
+  - field.field.node.funeral_case.field_case_status
+  - field.field.node.funeral_case.field_contacts
+  - field.field.node.funeral_case.field_date_of_birth
+  - field.field.node.funeral_case.field_date_of_death
+  - field.field.node.funeral_case.field_disposal
+  - field.field.node.funeral_case.field_family_wishes
+  - field.field.node.funeral_case.field_funeral_date
+  - field.field.node.funeral_case.field_itinerary
+  - field.field.node.funeral_case.field_photos
+  - field.field.node.funeral_case.field_place_of_death
+  - field.field.node.funeral_case.field_staff_notes
+  - image.style.medium
+  - node.type.funeral_case
+  module:
+  - datetime
+  - dixons_crm
+  - entity_reference_revisions
+  - file
+  - image
+  - options
+id: node.funeral_case.default
+targetEntityType: node
+bundle: funeral_case
+mode: default
+content:
+  dixons_crm_print_links:
+    weight: 0
+    region: content
+    settings: {}
+    third_party_settings: {}
+  dixons_crm_days_to_go:
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  dixons_crm_outstanding:
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  dixons_crm_bookings:
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_case_ref:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {}
+    weight: 5
+    region: content
+  field_case_status:
+    type: list_default
+    label: inline
+    settings: {}
+    third_party_settings: {}
+    weight: 6
+    region: content
+  field_arranger:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {}
+    weight: 7
+    region: content
+  field_funeral_date:
+    type: datetime_default
+    label: inline
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {}
+    weight: 8
+    region: content
+  field_disposal:
+    type: list_default
+    label: inline
+    settings: {}
+    third_party_settings: {}
+    weight: 9
+    region: content
+  field_date_of_birth:
+    type: datetime_default
+    label: inline
+    settings:
+      timezone_override: ''
+      format_type: html_date
+    third_party_settings: {}
+    weight: 10
+    region: content
+  field_date_of_death:
+    type: datetime_default
+    label: inline
+    settings:
+      timezone_override: ''
+      format_type: html_date
+    third_party_settings: {}
+    weight: 11
+    region: content
+  field_place_of_death:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {}
+    weight: 12
+    region: content
+  field_address:
+    type: basic_string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 13
+    region: content
+  field_contacts:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {}
+    weight: 14
+    region: content
+  field_itinerary:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {}
+    weight: 16
+    region: content
+  field_family_wishes:
+    type: basic_string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 17
+    region: content
+  field_staff_notes:
+    type: basic_string
+    label: above
+    settings: {}
+    third_party_settings: {}
+    weight: 18
+    region: content
+  field_photos:
+    type: image
+    label: above
+    settings:
+      image_link: file
+      image_style: medium
+      image_loading:
+        attribute: lazy
+    third_party_settings: {}
+    weight: 19
+    region: content
+  field_attachments:
+    type: file_default
+    label: above
+    settings:
+      use_description_as_link_text: true
+    third_party_settings: {}
+    weight: 20
+    region: content
+hidden:
+  field_bookings: true
+  links: true

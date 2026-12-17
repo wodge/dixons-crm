@@ -1,0 +1,17 @@
+services:
+  dixons_crm.case_info:
+    class: Drupal\dixons_crm\CaseInfo
+    arguments: ['@entity_type.manager', '@date.formatter']
+  Drupal\dixons_crm\CaseInfo: '@dixons_crm.case_info'
+
+  dixons_crm.login_redirect:
+    class: Drupal\dixons_crm\EventSubscriber\LoginRedirectSubscriber
+    arguments: ['@current_user']
+    tags:
+      - { name: event_subscriber }
+
+  dixons_crm.theme_negotiator:
+    class: Drupal\dixons_crm\Theme\CrmThemeNegotiator
+    arguments: ['@config.factory', '@current_user']
+    tags:
+      - { name: theme_negotiator, priority: 100 }

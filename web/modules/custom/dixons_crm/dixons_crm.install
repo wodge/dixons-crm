@@ -1,0 +1,38 @@
+<?php
+
+/**
+ * @file
+ * Install-time and status report checks for the Dixons CRM.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Site\Settings;
+
+/**
+ * Implements hook_requirements().
+ */
+function dixons_crm_requirements(string $phase): array {
+  $requirements = [];
+
+  // Every upload field is private: without a private path, uploads fail.
+  $private = Settings::get('file_private_path');
+  $requirements['dixons_crm_private_files'] = [
+    'title' => t('Dixons CRM: private files'),
+    'value' => $private ?: t('Not configured'),
+    'severity' => $private ? REQUIREMENT_OK : REQUIREMENT_ERROR,
+    'description' => $private ? '' : t('Set $settings[\'file_private_path\'] in settings.php to a folder outside the web root before uploading photos or documents.'),
+  ];
+
+  if ($phase === 'runtime') {
+    $has_dompdf = class_exists('\Dompdf\Dompdf');
+    $requirements['dixons_crm_dompdf'] = [
+      'title' => t('Dixons CRM: PDF library'),
+      'value' => $has_dompdf ? t('Dompdf installed') : t('Missing'),
+      'severity' => $has_dompdf ? REQUIREMENT_OK : REQUIREMENT_ERROR,
+      'description' => $has_dompdf ? '' : t('Run <code>composer require dompdf/dompdf:^3</code> for itinerary and driver sheet PDFs.'),
+    ];
+  }
+
+  return $requirements;
+}

@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_contacts
+  - node.type.contact
+  - node.type.funeral_case
+id: node.funeral_case.field_contacts
+field_name: field_contacts
+entity_type: node
+bundle: funeral_case
+label: Family and contacts
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:node
+  handler_settings:
+    target_bundles:
+      contact: contact
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

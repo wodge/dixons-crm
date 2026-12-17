@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_funeral_date
+  - node.type.funeral_case
+  module:
+  - datetime
+id: node.funeral_case.field_funeral_date
+field_name: field_funeral_date
+entity_type: node
+bundle: funeral_case
+label: Funeral date and time
+description: ''
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: datetime

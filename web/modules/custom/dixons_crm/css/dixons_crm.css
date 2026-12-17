@@ -1,0 +1,317 @@
+/**
+ * Dixons CRM – staff screens.
+ *
+ * Light and friendly, designed to sit on Drupal's Claro admin theme.
+ * Colours are kept in custom properties so they're easy to tweak.
+ */
+
+:root {
+  --dx-ink: #1f2933;
+  --dx-muted: #5b6876;
+  --dx-line: #e3e8ee;
+  --dx-bg: #f6f8fb;
+  --dx-card: #ffffff;
+  --dx-brand: #2b6cb0;
+  --dx-brand-dark: #1e4e8c;
+
+  --dx-green-bg: #e3f6e8;
+  --dx-green: #1b6b35;
+  --dx-amber-bg: #fff3d6;
+  --dx-amber: #8a5a00;
+  --dx-red-bg: #fde8e8;
+  --dx-red: #a61b1b;
+  --dx-blue-bg: #e6f0fb;
+  --dx-blue: #1e4e8c;
+  --dx-grey-bg: #eef1f4;
+  --dx-grey: #4a5563;
+}
+
+/* ---------- Navigation bar ---------- */
+
+.dixons-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.6rem 1.5rem;
+  background: var(--dx-card);
+  border-bottom: 1px solid var(--dx-line);
+  box-shadow: 0 1px 3px rgba(31, 41, 51, 0.06);
+  font-size: 1rem;
+}
+.dixons-nav a {
+  text-decoration: none;
+}
+.dixons-nav__brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--dx-brand-dark);
+  letter-spacing: 0.01em;
+}
+.dixons-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dixons-nav__links {
+  flex: 1;
+}
+.dixons-nav ul a {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  color: var(--dx-ink);
+  font-weight: 600;
+}
+.dixons-nav ul a:hover,
+.dixons-nav ul a:focus {
+  background: var(--dx-bg);
+}
+.dixons-nav ul a.is-current {
+  background: var(--dx-blue-bg);
+  color: var(--dx-blue);
+}
+.dixons-nav ul a.has-count {
+  color: var(--dx-amber);
+}
+.dixons-nav a.dixons-nav__add {
+  background: var(--dx-brand);
+  color: #fff;
+}
+.dixons-nav a.dixons-nav__add:hover,
+.dixons-nav a.dixons-nav__add:focus {
+  background: var(--dx-brand-dark);
+}
+
+/* ---------- Summary cards (dashboard) ---------- */
+
+.dixons-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+.dixons-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--dx-line);
+  border-left: 6px solid var(--dx-blue);
+  border-radius: 10px;
+  background: var(--dx-card);
+  color: var(--dx-ink);
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(31, 41, 51, 0.05);
+}
+.dixons-card:hover,
+.dixons-card:focus {
+  box-shadow: 0 3px 10px rgba(31, 41, 51, 0.1);
+}
+.dixons-card__count {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.dixons-card__label {
+  color: var(--dx-muted);
+  font-weight: 600;
+}
+.dixons-card--soon { border-left-color: var(--dx-blue); }
+.dixons-card--todo { border-left-color: #e0a100; }
+.dixons-card--done { border-left-color: #2f9e55; }
+
+/* ---------- Tabs ---------- */
+
+.dixons-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  border-bottom: 2px solid var(--dx-line);
+}
+.dixons-tabs a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  margin-bottom: -2px;
+  border-bottom: 3px solid transparent;
+  color: var(--dx-muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+.dixons-tabs a.is-current {
+  color: var(--dx-brand-dark);
+  border-bottom-color: var(--dx-brand);
+}
+
+/* ---------- Tables ---------- */
+
+table.dixons-table {
+  width: 100%;
+  font-size: 1rem;
+  background: var(--dx-card);
+}
+table.dixons-table td {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  vertical-align: top;
+  line-height: 1.45;
+}
+table.dixons-table tbody tr:hover td {
+  background: #fafcff;
+}
+.dixons-dashboard tr.dixons-row--todo td:first-child {
+  box-shadow: inset 5px 0 0 #e0a100;
+}
+.dixons-dashboard tr.dixons-row--done td:first-child {
+  box-shadow: inset 5px 0 0 #2f9e55;
+}
+tr.dixons-row--cancelled td {
+  color: var(--dx-muted);
+  text-decoration: line-through;
+}
+.dixons-name {
+  font-size: 1.1rem;
+}
+.dixons-muted {
+  color: var(--dx-muted);
+  font-size: 0.925rem;
+}
+.dixons-todo {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--dx-amber);
+}
+.dixons-todo li {
+  margin: 0 0 0.15rem;
+}
+.dixons-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dixons-row-actions .button {
+  margin: 0;
+}
+
+/* ---------- Status labels and "days to go" ---------- */
+
+.dixons-pill,
+.dixons-days {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--dx-grey-bg);
+  color: var(--dx-grey);
+}
+.dixons-pill--confirmed,
+.dixons-pill--completed { background: var(--dx-green-bg); color: var(--dx-green); }
+.dixons-pill--requested,
+.dixons-pill--provisional,
+.dixons-pill--arranging { background: var(--dx-amber-bg); color: var(--dx-amber); }
+.dixons-pill--enquiry { background: var(--dx-blue-bg); color: var(--dx-blue); }
+.dixons-pill--cancelled { background: var(--dx-grey-bg); color: var(--dx-grey); }
+
+.dixons-days--now { background: var(--dx-red-bg); color: var(--dx-red); }
+.dixons-days--soon { background: var(--dx-amber-bg); color: var(--dx-amber); }
+.dixons-days--later { background: var(--dx-blue-bg); color: var(--dx-blue); }
+
+/* ---------- Funeral page ---------- */
+
+.dixons-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.dixons-actions .button {
+  margin: 0;
+}
+.dixons-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--dx-line);
+  border-radius: 10px;
+  background: var(--dx-card);
+}
+.dixons-summary .dixons-days {
+  font-size: 1.1rem;
+  padding: 0.35rem 0.9rem;
+}
+.dixons-summary__date {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--dx-ink);
+}
+.dixons-callout {
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid;
+}
+.dixons-callout h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+.dixons-callout ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.dixons-callout--todo {
+  background: var(--dx-amber-bg);
+  border-color: #f0d48a;
+  color: #5c3d00;
+}
+.dixons-callout--done {
+  background: var(--dx-green-bg);
+  border-color: #a9dcb8;
+  color: var(--dx-green);
+}
+.dixons-section {
+  margin: 0 0 2rem;
+}
+.dixons-section h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+.dixons-intro {
+  max-width: 48rem;
+  color: var(--dx-muted);
+  font-size: 1.05rem;
+}
+
+/* Small screens: let tables scroll rather than squash. */
+@media (max-width: 48rem) {
+  table.dixons-table {
+    display: block;
+    overflow-x: auto;
+  }
+  .dixons-nav {
+    padding: 0.5rem 1rem;
+  }
+}
+
+/* Drupal 11's Navigation module (admins) draws a fixed top bar and sidebar
+   over the page: sit the Dixons bar just below and beside them. Staff
+   without the Navigation sidebar get zero offsets, so nothing changes. */
+.admin--navigation .dixons-nav {
+  position: relative;
+  z-index: 2;
+  margin: var(--drupal-displace-offset-top, 0) 0 calc(-1 * var(--drupal-displace-offset-top, 0)) var(--drupal-displace-offset-left, 0);
+}

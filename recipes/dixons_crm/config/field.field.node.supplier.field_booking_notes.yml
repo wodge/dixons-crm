@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_booking_notes
+  - node.type.supplier
+id: node.supplier.field_booking_notes
+field_name: field_booking_notes
+entity_type: node
+bundle: supplier
+label: How to book
+description: e.g. needs 7 days' notice, confirm by email only.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

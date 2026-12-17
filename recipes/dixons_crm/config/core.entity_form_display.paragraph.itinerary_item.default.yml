@@ -1,0 +1,49 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.paragraph.itinerary_item.field_item_notes
+  - field.field.paragraph.itinerary_item.field_item_time
+  - field.field.paragraph.itinerary_item.field_item_what
+  - field.field.paragraph.itinerary_item.field_item_where
+  - paragraphs.paragraphs_type.itinerary_item
+  module:
+  - datetime
+id: paragraph.itinerary_item.default
+targetEntityType: paragraph
+bundle: itinerary_item
+mode: default
+content:
+  field_item_time:
+    type: datetime_default
+    weight: 1
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_item_what:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_item_where:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_item_notes:
+    type: string_textarea
+    weight: 4
+    region: content
+    settings:
+      rows: 4
+      placeholder: ''
+    third_party_settings: {}
+hidden:
+  created: true
+  status: true

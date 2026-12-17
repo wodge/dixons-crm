@@ -1,0 +1,49 @@
+dixons_crm.dashboard:
+  path: '/crm'
+  defaults:
+    _controller: '\Drupal\dixons_crm\Controller\DashboardController::dashboard'
+    _title: 'Funerals'
+  requirements:
+    _permission: 'access dixons crm'
+
+dixons_crm.chase:
+  path: '/crm/chase'
+  defaults:
+    _controller: '\Drupal\dixons_crm\Controller\DashboardController::chase'
+    _title: 'Bookings to chase'
+  requirements:
+    _permission: 'access dixons crm'
+
+dixons_crm.suppliers:
+  path: '/crm/suppliers'
+  defaults:
+    _controller: '\Drupal\dixons_crm\Controller\DashboardController::suppliers'
+    _title: 'Suppliers'
+  requirements:
+    _permission: 'access dixons crm'
+
+dixons_crm.itinerary_pdf:
+  path: '/crm/funeral/{node}/itinerary'
+  defaults:
+    _controller: '\Drupal\dixons_crm\Controller\PrintController::itinerary'
+  requirements:
+    _permission: 'access dixons crm'
+    _custom_access: '\Drupal\dixons_crm\Controller\PrintController::access'
+    node: \d+
+  options:
+    parameters:
+      node:
+        type: entity:node
+
+dixons_crm.driver_sheet_pdf:
+  path: '/crm/funeral/{node}/driver-sheet'
+  defaults:
+    _controller: '\Drupal\dixons_crm\Controller\PrintController::driverSheet'
+  requirements:
+    _permission: 'access dixons crm'
+    _custom_access: '\Drupal\dixons_crm\Controller\PrintController::access'
+    node: \d+
+  options:
+    parameters:
+      node:
+        type: entity:node

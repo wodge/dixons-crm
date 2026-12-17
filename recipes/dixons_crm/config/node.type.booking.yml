@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {}
+name: Booking
+type: booking
+description: One thing booked with a supplier for one funeral.
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

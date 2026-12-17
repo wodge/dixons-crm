@@ -1,0 +1,603 @@
+<?php
+
+/**
+ * @file
+ * Hooks for the Dixons funeral CRM.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Database\Query\AlterableInterface;
+use Drupal\Core\Database\Query\SelectInterface;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\EntityTypeInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\Core\Url;
+use Drupal\node\NodeInterface;
+
+/**
+ * Node bundles that belong to the CRM and must stay private.
+ */
+function dixons_crm_bundles(): array {
+  return ['funeral_case', 'contact', 'supplier', 'booking'];
+}
+
+/**
+ * Implements hook_node_access().
+ *
+ * CRM content is personal data about bereaved families: nobody without
+ * "access dixons crm" may see it, whatever other permissions they have.
+ */
+function dixons_crm_node_access(NodeInterface $node, string $operation, AccountInterface $account): AccessResult {
+  if (in_array($node->bundle(), dixons_crm_bundles(), TRUE) && !$account->hasPermission('access dixons crm')) {
+    return AccessResult::forbidden('CRM content needs the "access dixons crm" permission.')->cachePerPermissions();
+  }
+  return AccessResult::neutral()->cachePerPermissions();
+}
+
+/**
+ * Implements hook_node_create_access().
+ */
+function dixons_crm_node_create_access(AccountInterface $account, array $context, ?string $entity_bundle): AccessResult {
+  if (in_array($entity_bundle, dixons_crm_bundles(), TRUE) && !$account->hasPermission('access dixons crm')) {
+    return AccessResult::forbidden()->cachePerPermissions();
+  }
+  return AccessResult::neutral()->cachePerPermissions();
+}
+
+/**
+ * Implements hook_query_TAG_alter() for node_access.
+ *
+ * hook_node_access() doesn't apply to listings (Views, the front page, entity
+ * queries), so hide CRM bundles from those queries too.
+ */
+function dixons_crm_query_node_access_alter(AlterableInterface $query): void {
+  if (!$query instanceof SelectInterface) {
+    return;
+  }
+  $account = $query->getMetaData('account') ?: \Drupal::currentUser();
+  if ($account->hasPermission('access dixons crm')) {
+    return;
+  }
+  foreach ($query->getTables() as $alias => $info) {
+    if (is_string($info['table']) && in_array($info['table'], ['node_field_data', 'node'], TRUE)) {
+      $query->condition($alias . '.type', dixons_crm_bundles(), 'NOT IN');
+      return;
+    }
+  }
+}
+
+/**
+ * Implements hook_entity_extra_field_info().
+ *
+ * These can be moved or hidden under Manage display like ordinary fields.
+ */
+function dixons_crm_entity_extra_field_info(): array {
+  $extra['node']['funeral_case']['display'] = [
+    'dixons_crm_print_links' => [
+      'label' => t('Print and add buttons'),
+      'weight' => -20,
+      'visible' => TRUE,
+    ],
+    'dixons_crm_days_to_go' => [
+      'label' => t('Days to go'),
+      'weight' => -19,
+      'visible' => TRUE,
+    ],
+    'dixons_crm_outstanding' => [
+      'label' => t('Outstanding'),
+      'description' => t('Missing officiant, hearse, crematorium or cemetery, and unconfirmed bookings.'),
+      'weight' => -18,
+      'visible' => TRUE,
+    ],
+    'dixons_crm_bookings' => [
+      'label' => t('Bookings'),
+      'weight' => -17,
+      'visible' => TRUE,
+    ],
+  ];
+  $extra['node']['supplier']['display'] = [
+    'dixons_crm_supplier_bookings' => [
+      'label' => t('Upcoming bookings'),
+      'weight' => -10,
+      'visible' => TRUE,
+    ],
+  ];
+  return $extra;
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_view() for node.
+ */
+function dixons_crm_node_view(array &$build, EntityInterface $node, EntityViewDisplayInterface $display, string $view_mode): void {
+  if (!$node instanceof NodeInterface) {
+    return;
+  }
+  /** @var \Drupal\dixons_crm\CaseInfo $info */
+  $info = \Drupal::service('dixons_crm.case_info');
+  $cache = [
+    'tags' => ['node_list'],
+    'contexts' => ['user.permissions', 'timezone'],
+    // "Days to go" and "outstanding" change with the date.
+    'max-age' => 3600,
+  ];
+
+  if ($node->bundle() === 'funeral_case') {
+    $build['#attached']['library'][] = 'dixons_crm/crm';
+
+    if ($display->getComponent('dixons_crm_print_links') && !$node->isNew()) {
+      $build['dixons_crm_print_links'] = [
+        '#theme' => 'links',
+        '#links' => [
+          'booking' => [
+            'title' => t('+ Add a booking'),
+            'url' => dixons_crm_add_booking_url($node),
+            'attributes' => ['class' => ['button', 'button--primary', 'button--small']],
+          ],
+          'itinerary' => [
+            'title' => t('Print itinerary'),
+            'url' => Url::fromRoute('dixons_crm.itinerary_pdf', ['node' => $node->id()]),
+            'attributes' => ['class' => ['button', 'button--small'], 'target' => '_blank'],
+          ],
+          'driver' => [
+            'title' => t('Print driver sheet'),
+            'url' => Url::fromRoute('dixons_crm.driver_sheet_pdf', ['node' => $node->id()]),
+            'attributes' => ['class' => ['button', 'button--small'], 'target' => '_blank'],
+          ],
+          'edit' => [
+            'title' => t('Edit funeral'),
+            'url' => $node->toUrl('edit-form'),
+            'attributes' => ['class' => ['button', 'button--small']],
+          ],
+        ],
+        '#attributes' => ['class' => ['dixons-actions']],
+        '#weight' => $display->getComponent('dixons_crm_print_links')['weight'],
+      ];
+    }
+
+    if ($display->getComponent('dixons_crm_days_to_go')) {
+      $date = $node->get('field_funeral_date')->date?->getTimestamp();
+      $build['dixons_crm_days_to_go'] = [
+        '#type' => 'container',
+        '#attributes' => ['class' => ['dixons-summary']],
+        'badge' => dixons_crm_days_badge($info->daysToGo($node), $info->daysToGoText($node)),
+        'date' => [
+          '#type' => 'html_tag',
+          '#tag' => 'span',
+          '#value' => $date ? $info->format($date, 'l j F Y, H:i') : t('No funeral date yet'),
+          '#attributes' => ['class' => ['dixons-summary__date']],
+        ],
+        'status' => dixons_crm_pill($info->listLabel($node, 'field_case_status'), (string) $node->get('field_case_status')->value),
+        '#weight' => $display->getComponent('dixons_crm_days_to_go')['weight'],
+        '#cache' => $cache,
+      ];
+    }
+
+    if ($display->getComponent('dixons_crm_outstanding')) {
+      $outstanding = $info->outstanding($node);
+      $build['dixons_crm_outstanding'] = [
+        '#type' => 'container',
+        '#attributes' => ['class' => ['dixons-callout', $outstanding ? 'dixons-callout--todo' : 'dixons-callout--done']],
+        'list' => [
+          '#theme' => 'item_list',
+          '#title' => $outstanding ? t('Still to do') : t('Everything is booked and confirmed'),
+          '#items' => $outstanding,
+        ],
+        '#weight' => $display->getComponent('dixons_crm_outstanding')['weight'],
+        '#cache' => $cache,
+      ];
+    }
+
+    if ($display->getComponent('dixons_crm_bookings')) {
+      $rows = [];
+      foreach ($info->bookingsForCase($node) as $booking) {
+        $time = $booking->get('field_booking_time')->first();
+        $status = (string) $booking->get('field_booking_status')->value;
+        $where = array_filter([$booking->get('field_pickup')->value, $booking->get('field_dropoff')->value]);
+        $rows[] = [
+          'data' => [
+            ['data' => dixons_crm_when_cell($info, $time?->start_date?->getTimestamp(), $time?->end_date?->getTimestamp())],
+            ['data' => [
+              '#type' => 'inline_template',
+              '#template' => '<strong>{{ what }}</strong>{% if qty > 1 %} × {{ qty }}{% endif %}<div class="dixons-muted">{{ supplier }}</div>',
+              '#context' => [
+                'what' => $info->supplierTypeLabel($booking),
+                'qty' => (int) $booking->get('field_quantity')->value,
+                'supplier' => $booking->get('field_supplier')->entity?->toLink() ?? '',
+              ],
+            ]],
+            ['data' => dixons_crm_pill($info->listLabel($booking, 'field_booking_status'), $status)],
+            implode(' → ', $where),
+            $booking->get('field_supplier_ref')->value,
+            $booking->get('field_cost')->isEmpty() ? '' : '£' . number_format((float) $booking->get('field_cost')->value, 2),
+            ['data' => [
+              '#type' => 'link',
+              '#title' => t('Edit'),
+              '#url' => $booking->toUrl('edit-form', ['query' => ['destination' => $node->toUrl()->toString()]]),
+              '#attributes' => ['class' => ['button', 'button--extrasmall']],
+            ]],
+          ],
+          'class' => ['dixons-row--' . $status],
+        ];
+      }
+      $build['dixons_crm_bookings'] = [
+        '#type' => 'container',
+        '#attributes' => ['class' => ['dixons-section']],
+        'heading' => ['#type' => 'html_tag', '#tag' => 'h2', '#value' => t('Bookings')],
+        'table' => [
+          '#type' => 'table',
+          '#header' => [t('When'), t('What and who'), t('Status'), t('Where'), t('Their ref'), t('Cost'), ''],
+          '#rows' => $rows,
+          '#empty' => t('No bookings yet. Use "+ Add a booking" above, or add them on the funeral form.'),
+          '#attributes' => ['class' => ['dixons-table']],
+        ],
+        '#weight' => $display->getComponent('dixons_crm_bookings')['weight'],
+        '#cache' => $cache,
+      ];
+    }
+  }
+
+  if ($node->bundle() === 'supplier' && $display->getComponent('dixons_crm_supplier_bookings')) {
+    $build['#attached']['library'][] = 'dixons_crm/crm';
+    $rows = [];
+    foreach ($info->upcomingBookingsForSupplier($node) as $booking) {
+      $time = $booking->get('field_booking_time')->first();
+      $status = (string) $booking->get('field_booking_status')->value;
+      $rows[] = [
+        'data' => [
+          ['data' => dixons_crm_when_cell($info, $time?->start_date?->getTimestamp(), $time?->end_date?->getTimestamp())],
+          $booking->get('field_funeral')->entity?->toLink() ?? '',
+          ['data' => dixons_crm_pill($info->listLabel($booking, 'field_booking_status'), $status)],
+          $booking->get('field_quantity')->value,
+          implode(' → ', array_filter([$booking->get('field_pickup')->value, $booking->get('field_dropoff')->value])),
+        ],
+        'class' => ['dixons-row--' . $status],
+      ];
+    }
+    $build['dixons_crm_supplier_bookings'] = [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['dixons-section']],
+      'heading' => ['#type' => 'html_tag', '#tag' => 'h2', '#value' => t('Upcoming bookings')],
+      'table' => [
+        '#type' => 'table',
+        '#header' => [t('When'), t('Funeral'), t('Status'), t('Qty'), t('Where')],
+        '#rows' => $rows,
+        '#empty' => t('Nothing booked.'),
+        '#attributes' => ['class' => ['dixons-table']],
+      ],
+      '#weight' => $display->getComponent('dixons_crm_supplier_bookings')['weight'],
+      '#cache' => $cache,
+    ];
+  }
+}
+
+/**
+ * A coloured status label, e.g. Confirmed (green) or Requested (amber).
+ */
+function dixons_crm_pill(string $label, string $modifier): array {
+  return [
+    '#type' => 'html_tag',
+    '#tag' => 'span',
+    '#value' => $label,
+    '#attributes' => ['class' => ['dixons-pill', 'dixons-pill--' . preg_replace('/[^a-z_]/', '', $modifier)]],
+  ];
+}
+
+/**
+ * "In 5 days" badge: red for today/tomorrow, amber this week, blue later.
+ */
+function dixons_crm_days_badge(?int $days, string $text): array {
+  $modifier = match (TRUE) {
+    $days === NULL => 'none',
+    $days < 0 => 'past',
+    $days <= 1 => 'now',
+    $days <= 7 => 'soon',
+    default => 'later',
+  };
+  return [
+    '#type' => 'html_tag',
+    '#tag' => 'span',
+    '#value' => $text,
+    '#attributes' => ['class' => ['dixons-days', 'dixons-days--' . $modifier]],
+  ];
+}
+
+/**
+ * Two-line date cell: day in bold, times underneath.
+ */
+function dixons_crm_when_cell(\Drupal\dixons_crm\CaseInfo $info, ?int $start, ?int $end): array {
+  if ($start === NULL) {
+    return ['#markup' => t('Time to be confirmed')];
+  }
+  $times = $info->format($start, 'H:i');
+  if ($end !== NULL && $end > $start) {
+    $times .= '–' . $info->format($end, $info->format($start, 'Ymd') === $info->format($end, 'Ymd') ? 'H:i' : 'D j M H:i');
+  }
+  return [
+    '#type' => 'inline_template',
+    '#template' => '<strong>{{ day }}</strong><div class="dixons-muted">{{ times }}</div>',
+    '#context' => ['day' => $info->format($start, 'D j M'), 'times' => $times],
+  ];
+}
+
+/**
+ * URL for adding a booking to a funeral, returning to the funeral after.
+ */
+function dixons_crm_add_booking_url(NodeInterface $case): Url {
+  return Url::fromRoute('node.add', ['node_type' => 'booking'], [
+    'query' => [
+      'funeral' => $case->id(),
+      'destination' => $case->toUrl()->toString(),
+    ],
+  ]);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_prepare_form() for node.
+ *
+ * Pre-fills the funeral on a new booking from ?funeral=NID.
+ */
+function dixons_crm_node_prepare_form(NodeInterface $node, string $operation, FormStateInterface $form_state): void {
+  if ($node->bundle() !== 'booking' || !$node->isNew() || !$node->get('field_funeral')->isEmpty()) {
+    return;
+  }
+  $nid = \Drupal::request()->query->get('funeral');
+  if (!is_numeric($nid)) {
+    return;
+  }
+  $case = \Drupal::entityTypeManager()->getStorage('node')->load($nid);
+  if ($case instanceof NodeInterface && $case->bundle() === 'funeral_case' && $case->access('view')) {
+    $node->set('field_funeral', $case->id());
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_presave() for node.
+ *
+ * Bookings get a readable title, e.g. "Hearse: Dixons hearse 1 – Jane Smith –
+ * 9 Jan 2027 10:30", so they make sense in admin lists and clash messages.
+ */
+function dixons_crm_node_presave(NodeInterface $node): void {
+  if ($node->bundle() !== 'booking') {
+    return;
+  }
+  /** @var \Drupal\dixons_crm\CaseInfo $info */
+  $info = \Drupal::service('dixons_crm.case_info');
+  $time = $node->get('field_booking_time')->first();
+  $parts = array_filter([
+    trim($info->supplierTypeLabel($node) . ': ' . ($node->get('field_supplier')->entity?->label() ?? ''), ': '),
+    $node->get('field_funeral')->entity?->label(),
+    $info->format($time?->start_date?->getTimestamp(), 'j M Y H:i'),
+  ]);
+  $node->setTitle(mb_substr(implode(' – ', $parts) ?: 'Booking', 0, 255));
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert() for node.
+ */
+function dixons_crm_node_insert(NodeInterface $node): void {
+  dixons_crm_sync_bookings($node);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update() for node.
+ */
+function dixons_crm_node_update(NodeInterface $node): void {
+  dixons_crm_sync_bookings($node);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_delete() for node.
+ */
+function dixons_crm_node_delete(NodeInterface $node): void {
+  if ($node->bundle() === 'booking' && ($case = $node->get('field_funeral')->entity) instanceof NodeInterface) {
+    dixons_crm_detach_booking($case, (int) $node->id());
+  }
+}
+
+/**
+ * Keeps funeral.field_bookings and booking.field_funeral in step.
+ *
+ * Bookings can be added inside the funeral form (field_bookings, via Inline
+ * Entity Form) or on their own (field_funeral, e.g. from "Add a booking").
+ * field_funeral is what the dashboard, checks and PDFs read; field_bookings
+ * is what the funeral form shows.
+ */
+function dixons_crm_sync_bookings(NodeInterface $node): void {
+  static $syncing = FALSE;
+  if ($syncing) {
+    return;
+  }
+  $syncing = TRUE;
+  try {
+    if ($node->bundle() === 'funeral_case' && $node->hasField('field_bookings')) {
+      // Every booking listed on the funeral points back at it.
+      foreach ($node->get('field_bookings')->referencedEntities() as $booking) {
+        if ((int) $booking->get('field_funeral')->target_id !== (int) $node->id()) {
+          $booking->set('field_funeral', $node->id());
+          $booking->save();
+        }
+      }
+    }
+    elseif ($node->bundle() === 'booking') {
+      $storage = \Drupal::entityTypeManager()->getStorage('node');
+      $case_id = (int) $node->get('field_funeral')->target_id;
+      $original = method_exists($node, 'getOriginal') ? $node->getOriginal() : ($node->original ?? NULL);
+      $old_id = $original ? (int) $original->get('field_funeral')->target_id : 0;
+
+      // Moved to a different funeral: take it off the old one.
+      if ($old_id && $old_id !== $case_id && ($old = $storage->load($old_id)) instanceof NodeInterface) {
+        dixons_crm_detach_booking($old, (int) $node->id());
+      }
+      // Make sure the funeral lists it.
+      if ($case_id && ($case = $storage->load($case_id)) instanceof NodeInterface && $case->hasField('field_bookings')) {
+        $listed = array_map('intval', array_column($case->get('field_bookings')->getValue(), 'target_id'));
+        if (!in_array((int) $node->id(), $listed, TRUE)) {
+          $case->get('field_bookings')->appendItem(['target_id' => $node->id()]);
+          $case->save();
+        }
+      }
+    }
+  }
+  finally {
+    $syncing = FALSE;
+  }
+}
+
+/**
+ * Removes a booking from a funeral's field_bookings, if it's there.
+ */
+function dixons_crm_detach_booking(NodeInterface $case, int $booking_id): void {
+  if (!$case->hasField('field_bookings')) {
+    return;
+  }
+  $items = $case->get('field_bookings');
+  $before = $items->count();
+  $items->filter(fn($item) => (int) $item->target_id !== $booking_id);
+  if ($items->count() !== $before) {
+    $case->save();
+  }
+}
+
+/**
+ * Implements hook_inline_entity_form_table_fields_alter().
+ *
+ * Booking titles are only generated on save, so list bookings on the funeral
+ * form by supplier, time and status instead.
+ */
+function dixons_crm_inline_entity_form_table_fields_alter(array &$fields, array $context): void {
+  if ($context['entity_type'] !== 'node' || !in_array('booking', $context['allowed_bundles'] ?? [], TRUE)) {
+    return;
+  }
+  // IEF adds its own "Status" (published) column: drop it and the label.
+  unset($fields['label'], $fields['status']);
+  $fields['field_supplier'] = ['type' => 'field', 'label' => t('Supplier'), 'weight' => 1];
+  $fields['dixons_when'] = ['type' => 'callback', 'callback' => 'dixons_crm_ief_when', 'label' => t('When'), 'weight' => 2];
+  $fields['field_booking_status'] = ['type' => 'field', 'label' => t('Status'), 'weight' => 3];
+}
+
+/**
+ * IEF table callback: "Tue 22 Dec, 10:15–12:30".
+ */
+function dixons_crm_ief_when(EntityInterface $entity, array $variables): array {
+  /** @var \Drupal\dixons_crm\CaseInfo $info */
+  $info = \Drupal::service('dixons_crm.case_info');
+  $time = $entity->get('field_booking_time')->first();
+  return ['#markup' => $info->formatRange($time?->start_date?->getTimestamp(), $time?->end_date?->getTimestamp()) ?: t('Time to be confirmed')];
+}
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter() for node_form.
+ *
+ * Staff don't need menu links, URL aliases or revision notes on CRM content.
+ */
+function dixons_crm_form_node_form_alter(array &$form, FormStateInterface $form_state): void {
+  $node = $form_state->getFormObject()->getEntity();
+  if (!in_array($node->bundle(), dixons_crm_bundles(), TRUE)) {
+    return;
+  }
+  foreach (['menu', 'path', 'revision_log', 'revision_information', 'promote', 'sticky', 'url_redirects'] as $key) {
+    if (isset($form[$key])) {
+      $form[$key]['#access'] = FALSE;
+    }
+  }
+}
+
+/**
+ * Implements hook_entity_bundle_field_info_alter().
+ */
+function dixons_crm_entity_bundle_field_info_alter(array &$fields, EntityTypeInterface $entity_type, string $bundle): void {
+  if ($entity_type->id() === 'node' && $bundle === 'booking' && isset($fields['field_booking_time'])) {
+    $fields['field_booking_time']->addConstraint('DixonsBookingClash');
+  }
+}
+
+/**
+ * Implements hook_theme().
+ */
+function dixons_crm_theme(): array {
+  return [
+    'dixons_crm_print' => [
+      'variables' => [
+        'heading' => '',
+        'driver' => FALSE,
+        'case' => [],
+        'contacts' => [],
+        'rows' => [],
+        'bookings' => [],
+        'wishes' => '',
+        'printed' => '',
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_create() for node.
+ *
+ * Bookings get their real title on save (see dixons_crm_node_presave()), but
+ * title is required, so give new ones a placeholder that passes validation.
+ */
+function dixons_crm_node_create(NodeInterface $node): void {
+  if ($node->bundle() === 'booking' && $node->getTitle() === NULL) {
+    $node->setTitle('Booking');
+  }
+}
+
+/**
+ * Implements hook_page_top().
+ *
+ * A simple Dixons navigation bar on every CRM page.
+ */
+function dixons_crm_page_top(array &$page_top): void {
+  $route_match = \Drupal::routeMatch();
+  if (!\Drupal::service('dixons_crm.theme_negotiator')->isCrmPage($route_match)) {
+    return;
+  }
+  $current = (string) $route_match->getRouteName();
+  $chase = count(\Drupal::service('dixons_crm.case_info')->bookingsToChase());
+
+  $link = function (string $title, Url $url, array $classes = [], bool $active = FALSE): array {
+    return [
+      'title' => $title,
+      'url' => $url,
+      'attributes' => ['class' => array_merge($classes, $active ? ['is-current'] : [])],
+    ];
+  };
+  $page_top['dixons_crm_nav'] = [
+    '#type' => 'container',
+    '#attributes' => ['class' => ['dixons-nav']],
+    '#attached' => ['library' => ['dixons_crm/crm']],
+    'brand' => [
+      '#type' => 'link',
+      '#title' => t('Dixons'),
+      '#url' => Url::fromRoute('dixons_crm.dashboard'),
+      '#attributes' => ['class' => ['dixons-nav__brand']],
+    ],
+    'links' => [
+      '#theme' => 'links',
+      '#attributes' => ['class' => ['dixons-nav__links']],
+      '#links' => [
+        'funerals' => $link((string) t('Funerals'), Url::fromRoute('dixons_crm.dashboard'), [], $current === 'dixons_crm.dashboard'),
+        'chase' => $link($chase ? (string) t('To chase (@n)', ['@n' => $chase]) : (string) t('To chase'), Url::fromRoute('dixons_crm.chase'), $chase ? ['has-count'] : [], $current === 'dixons_crm.chase'),
+        'suppliers' => $link((string) t('Suppliers'), Url::fromRoute('dixons_crm.suppliers'), [], $current === 'dixons_crm.suppliers'),
+      ],
+    ],
+    'actions' => [
+      '#theme' => 'links',
+      '#attributes' => ['class' => ['dixons-nav__actions']],
+      '#links' => [
+        'add' => $link((string) t('+ New funeral'), Url::fromRoute('node.add', ['node_type' => 'funeral_case']), ['dixons-nav__add']),
+        'logout' => $link((string) t('Log out'), Url::fromRoute('user.logout')),
+      ],
+    ],
+    '#cache' => [
+      'tags' => ['node_list'],
+      'contexts' => ['route', 'user.permissions'],
+      'max-age' => 3600,
+    ],
+  ];
+}

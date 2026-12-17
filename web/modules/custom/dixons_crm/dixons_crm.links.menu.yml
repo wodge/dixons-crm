@@ -1,0 +1,22 @@
+dixons_crm.dashboard:
+  title: 'Funerals'
+  route_name: dixons_crm.dashboard
+  menu_name: main
+  weight: 0
+dixons_crm.chase:
+  title: 'Bookings to chase'
+  route_name: dixons_crm.chase
+  menu_name: main
+  weight: 1
+dixons_crm.suppliers:
+  title: 'Suppliers'
+  route_name: dixons_crm.suppliers
+  menu_name: main
+  weight: 2
+dixons_crm.add_funeral:
+  title: 'Add a funeral'
+  route_name: node.add
+  route_parameters:
+    node_type: funeral_case
+  menu_name: main
+  weight: 3

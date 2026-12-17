@@ -1,0 +1,4 @@
+crm:
+  css:
+    theme:
+      css/dixons_crm.css: {}

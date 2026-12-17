@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_in_house
+  - node.type.supplier
+id: node.supplier.field_in_house
+field_name: field_in_house
+entity_type: node
+bundle: supplier
+label: Dixons' own
+description: Tick for Dixons' own vehicles and staff.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

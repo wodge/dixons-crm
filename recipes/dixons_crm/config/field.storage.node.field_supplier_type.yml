@@ -1,0 +1,54 @@
+langcode: en
+status: true
+dependencies:
+  module:
+  - node
+  - options
+id: node.field_supplier_type
+field_name: field_supplier_type
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+  - value: hearse
+    label: Hearse
+  - value: limousine
+    label: Limousine / following car
+  - value: horse_carriage
+    label: Horse and carriage
+  - value: motorcycle_hearse
+    label: Motorcycle hearse
+  - value: vicar
+    label: Vicar / minister
+  - value: priest
+    label: Priest
+  - value: humanist
+    label: Humanist celebrant
+  - value: celebrant
+    label: Independent celebrant
+  - value: crematorium
+    label: Crematorium
+  - value: cemetery
+    label: Cemetery
+  - value: venue
+    label: Church / service venue
+  - value: florist
+    label: Florist
+  - value: musician
+    label: Organist / musician
+  - value: wake_venue
+    label: Wake venue / caterer
+  - value: stonemason
+    label: Stonemason
+  - value: printer
+    label: Printer
+  - value: other
+    label: Other
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {}
+persist_with_no_fields: false
+custom_storage: false

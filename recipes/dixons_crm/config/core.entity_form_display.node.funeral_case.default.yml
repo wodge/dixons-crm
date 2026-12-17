@@ -1,0 +1,202 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - core.entity_form_mode.node.inline
+  - field.field.node.funeral_case.field_address
+  - field.field.node.funeral_case.field_arranger
+  - field.field.node.funeral_case.field_attachments
+  - field.field.node.funeral_case.field_bookings
+  - field.field.node.funeral_case.field_case_ref
+  - field.field.node.funeral_case.field_case_status
+  - field.field.node.funeral_case.field_contacts
+  - field.field.node.funeral_case.field_date_of_birth
+  - field.field.node.funeral_case.field_date_of_death
+  - field.field.node.funeral_case.field_disposal
+  - field.field.node.funeral_case.field_family_wishes
+  - field.field.node.funeral_case.field_funeral_date
+  - field.field.node.funeral_case.field_itinerary
+  - field.field.node.funeral_case.field_photos
+  - field.field.node.funeral_case.field_place_of_death
+  - field.field.node.funeral_case.field_staff_notes
+  - image.style.thumbnail
+  - node.type.funeral_case
+  module:
+  - datetime
+  - file
+  - image
+  - inline_entity_form
+  - options
+  - paragraphs
+id: node.funeral_case.default
+targetEntityType: node
+bundle: funeral_case
+mode: default
+content:
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_case_ref:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_case_status:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_arranger:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_funeral_date:
+    type: datetime_default
+    weight: 4
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_disposal:
+    type: options_select
+    weight: 5
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_date_of_birth:
+    type: datetime_default
+    weight: 6
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_date_of_death:
+    type: datetime_default
+    weight: 7
+    region: content
+    settings: {}
+    third_party_settings: {}
+  field_place_of_death:
+    type: string_textfield
+    weight: 8
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {}
+  field_address:
+    type: string_textarea
+    weight: 9
+    region: content
+    settings:
+      rows: 4
+      placeholder: ''
+    third_party_settings: {}
+  field_contacts:
+    type: inline_entity_form_complex
+    weight: 10
+    region: content
+    settings:
+      form_mode: default
+      override_labels: true
+      label_singular: contact
+      label_plural: contacts
+      allow_new: true
+      allow_existing: true
+      match_operator: CONTAINS
+      allow_duplicate: false
+      collapsible: false
+      collapsed: false
+      revision: false
+      removed_reference: optional
+    third_party_settings: {}
+  field_bookings:
+    type: inline_entity_form_complex
+    weight: 11
+    region: content
+    settings:
+      form_mode: inline
+      override_labels: true
+      label_singular: booking
+      label_plural: bookings
+      allow_new: true
+      allow_existing: false
+      match_operator: CONTAINS
+      allow_duplicate: true
+      collapsible: false
+      collapsed: false
+      revision: false
+      removed_reference: delete
+    third_party_settings: {}
+  field_itinerary:
+    type: paragraphs
+    weight: 12
+    region: content
+    settings:
+      title: Itinerary item
+      title_plural: Itinerary items
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: itinerary_item
+      features:
+        duplicate: duplicate
+        collapse_edit_all: collapse_edit_all
+        add_above: '0'
+    third_party_settings: {}
+  field_family_wishes:
+    type: string_textarea
+    weight: 13
+    region: content
+    settings:
+      rows: 4
+      placeholder: ''
+    third_party_settings: {}
+  field_staff_notes:
+    type: string_textarea
+    weight: 14
+    region: content
+    settings:
+      rows: 4
+      placeholder: ''
+    third_party_settings: {}
+  field_photos:
+    type: image_image
+    weight: 15
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {}
+  field_attachments:
+    type: file_generic
+    weight: 16
+    region: content
+    settings:
+      progress_indicator: throbber
+    third_party_settings: {}
+  status:
+    type: boolean_checkbox
+    weight: 100
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {}
+hidden:
+  created: true
+  promote: true
+  sticky: true
+  uid: true
+  path: true

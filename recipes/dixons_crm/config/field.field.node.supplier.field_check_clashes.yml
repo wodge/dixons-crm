@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_check_clashes
+  - node.type.supplier
+id: node.supplier.field_check_clashes
+field_name: field_check_clashes
+entity_type: node
+bundle: supplier
+label: Can only do one booking at a time
+description: Tick for a single vehicle or person (e.g. a particular hearse, or one celebrant). Overlapping bookings will then be refused. Leave unticked for firms with several cars.
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

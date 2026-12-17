@@ -1,0 +1,112 @@
+{#
+/**
+ * @file
+ * Itinerary / driver sheet, rendered to PDF by Dompdf.
+ *
+ * Dompdf supports CSS 2.1 plus a little CSS3: keep layout to tables and
+ * simple blocks. Override by copying this file into your theme.
+ *
+ * Variables:
+ * - heading: "Funeral itinerary" or "Driver sheet".
+ * - driver: TRUE for the driver sheet.
+ * - case: label => value pairs about the funeral.
+ * - contacts: list of {name, relationship, phone, main}.
+ * - rows: timeline rows {when, what, who, phone, where, notes, status}.
+ * - bookings: list of {what, who, phone, status, ref} (itinerary only).
+ * - wishes: family wishes text (itinerary only).
+ * - printed: date and time printed.
+ */
+#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ heading }}{% if case.Name is defined %} – {{ case.Name }}{% endif %}</title>
+<style>
+  @page { margin: 18mm 15mm 20mm 15mm; }
+  body { font-family: "DejaVu Sans", sans-serif; font-size: 10pt; color: #1a1a1a; }
+  header { border-bottom: 2px solid #2b2b2b; padding-bottom: 6px; margin-bottom: 12px; }
+  .firm { font-size: 9pt; letter-spacing: 0.08em; text-transform: uppercase; color: #555; }
+  h1 { font-size: 18pt; margin: 2px 0 0; }
+  h2 { font-size: 11pt; margin: 16px 0 6px; padding-bottom: 2px; border-bottom: 1px solid #bbb; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 6px; }
+  .summary th { width: 28%; color: #555; font-weight: normal; }
+  .summary td { font-weight: bold; }
+  .grid th { background: #eee; font-size: 9pt; border-bottom: 1px solid #999; }
+  .grid td { border-bottom: 1px solid #ddd; }
+  .when { white-space: nowrap; width: 22%; font-weight: bold; }
+  .notes { font-size: 9pt; color: #444; }
+  .muted { color: #777; }
+  .driver .grid td { font-size: 11pt; }
+  .driver .when { font-size: 12pt; }
+  footer { position: fixed; bottom: -12mm; left: 0; right: 0; font-size: 8pt; color: #777; }
+</style>
+</head>
+<body class="{{ driver ? 'driver' : 'itinerary' }}">
+
+<footer>Dixons Funeral Service · {{ heading }} · Printed {{ printed }} · Confidential</footer>
+
+<header>
+  <div class="firm">Dixons Funeral Service</div>
+  <h1>{{ heading }}</h1>
+</header>
+
+<table class="summary">
+  {% for label, value in case %}
+    <tr><th>{{ label }}</th><td>{{ value }}</td></tr>
+  {% endfor %}
+</table>
+
+{% if contacts %}
+  <h2>{{ driver ? 'Family contact' : 'Family and contacts' }}</h2>
+  <table class="grid">
+    <tr><th>Name</th><th>Relationship</th><th>Phone</th></tr>
+    {% for c in contacts %}
+      <tr>
+        <td>{{ c.name }}{% if c.main and not driver %} <span class="muted">(main contact)</span>{% endif %}</td>
+        <td>{{ c.relationship }}</td>
+        <td>{{ c.phone }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endif %}
+
+<h2>{{ driver ? 'Running order' : 'Itinerary' }}</h2>
+{% if rows %}
+  <table class="grid">
+    <tr><th>When</th><th>What</th><th>Where</th>{% if not driver %}<th>Who</th>{% endif %}</tr>
+    {% for r in rows %}
+      <tr>
+        <td class="when">{{ r.when ?: 'Time TBC' }}</td>
+        <td>
+          {{ r.what }}
+          {% if driver and r.who %}<div class="muted">{{ r.who }}{% if r.phone %} · {{ r.phone }}{% endif %}</div>{% endif %}
+          {% if r.notes %}<div class="notes">{{ r.notes|nl2br }}</div>{% endif %}
+        </td>
+        <td>{{ r.where }}</td>
+        {% if not driver %}<td>{{ r.who }}</td>{% endif %}
+      </tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p class="muted">Nothing scheduled yet.</p>
+{% endif %}
+
+{% if bookings %}
+  <h2>Bookings</h2>
+  <table class="grid">
+    <tr><th>What</th><th>Supplier</th><th>Phone</th><th>Status</th><th>Ref</th></tr>
+    {% for b in bookings %}
+      <tr><td>{{ b.what }}</td><td>{{ b.who }}</td><td>{{ b.phone }}</td><td>{{ b.status }}</td><td>{{ b.ref }}</td></tr>
+    {% endfor %}
+  </table>
+{% endif %}
+
+{% if wishes %}
+  <h2>Family wishes</h2>
+  <p>{{ wishes|nl2br }}</p>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+name: 'Dixons CRM'
+description: 'Funeral case management for Dixons Funeral Service: funerals, family contacts, supplier bookings, itineraries and driver sheets.'
+type: 'Site'
+
+install:
+  # Core
+  - node
+  - user
+  - text
+  - options
+  - datetime
+  - datetime_range
+  - telephone
+  - file
+  - image
+  # Contrib
+  - entity_reference_revisions
+  - paragraphs
+  - inline_entity_form
+  # Custom
+  - dixons_crm
+
+config:
+  strict: false
+  actions:
+    system.site:
+      simpleConfigUpdate:
+        # Staff land on the dashboard. (The module sends anyone not logged
+        # in to the login form instead of showing "Access denied".)
+        page.front: /crm
+        name: 'Dixons CRM'
