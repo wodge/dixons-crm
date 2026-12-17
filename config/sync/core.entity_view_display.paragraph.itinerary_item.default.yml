@@ -1,0 +1,52 @@
+uuid: 4eb720b4-2c54-41e1-95a5-774bea2320d6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.itinerary_item.field_item_notes
+    - field.field.paragraph.itinerary_item.field_item_time
+    - field.field.paragraph.itinerary_item.field_item_what
+    - field.field.paragraph.itinerary_item.field_item_where
+    - paragraphs.paragraphs_type.itinerary_item
+  module:
+    - datetime
+_core:
+  default_config_hash: PNmlZ5AliUwcjHb5_FeF1aLHuRL0GkRkSvo3SppGUig
+id: paragraph.itinerary_item.default
+targetEntityType: paragraph
+bundle: itinerary_item
+mode: default
+content:
+  field_item_notes:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_item_time:
+    type: datetime_default
+    label: inline
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_item_what:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_item_where:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden: {  }

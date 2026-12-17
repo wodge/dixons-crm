@@ -1,0 +1,44 @@
+uuid: 8ac76099-8fc6-4620-844f-2ceedfa00241
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.booking
+    - node.type.contact
+    - node.type.funeral_case
+    - node.type.supplier
+  module:
+    - dixons_crm
+    - node
+    - system
+_core:
+  default_config_hash: z1Q2WkSxfeBG6qLchWzZ3dOOU0sHWgO1bRsSvO0atEo
+id: funeral_staff
+label: 'Funeral staff'
+weight: 3
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access content overview'
+  - 'access dixons crm'
+  - 'create booking content'
+  - 'create contact content'
+  - 'create funeral_case content'
+  - 'create supplier content'
+  - 'delete any booking content'
+  - 'delete any contact content'
+  - 'delete any funeral_case content'
+  - 'delete any supplier content'
+  - 'edit any booking content'
+  - 'edit any contact content'
+  - 'edit any funeral_case content'
+  - 'edit any supplier content'
+  - 'revert booking revisions'
+  - 'revert contact revisions'
+  - 'revert funeral_case revisions'
+  - 'revert supplier revisions'
+  - 'view booking revisions'
+  - 'view contact revisions'
+  - 'view funeral_case revisions'
+  - 'view supplier revisions'
+  - 'view the administration theme'

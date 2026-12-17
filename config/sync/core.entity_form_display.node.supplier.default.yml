@@ -1,0 +1,94 @@
+uuid: a69784dc-684f-4dbc-9556-ea042a8ec749
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.supplier.field_address
+    - field.field.node.supplier.field_booking_notes
+    - field.field.node.supplier.field_check_clashes
+    - field.field.node.supplier.field_email
+    - field.field.node.supplier.field_in_house
+    - field.field.node.supplier.field_phone
+    - field.field.node.supplier.field_supplier_type
+    - node.type.supplier
+  module:
+    - telephone
+_core:
+  default_config_hash: bg2d_z3pvoqlcigDIx54IK8Qzth-SUdbUMna3acQj64
+id: node.supplier.default
+targetEntityType: node
+bundle: supplier
+mode: default
+content:
+  field_address:
+    type: string_textarea
+    weight: 6
+    region: content
+    settings:
+      rows: 4
+      placeholder: ''
+    third_party_settings: {  }
+  field_booking_notes:
+    type: string_textarea
+    weight: 7
+    region: content
+    settings:
+      rows: 4
+      placeholder: ''
+    third_party_settings: {  }
+  field_check_clashes:
+    type: boolean_checkbox
+    weight: 3
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_email:
+    type: email_default
+    weight: 5
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
+    third_party_settings: {  }
+  field_in_house:
+    type: boolean_checkbox
+    weight: 2
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_phone:
+    type: telephone_default
+    weight: 4
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_supplier_type:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 100
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  path: true
+  promote: true
+  sticky: true
+  uid: true

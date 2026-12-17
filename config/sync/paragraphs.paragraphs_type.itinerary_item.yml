@@ -1,0 +1,12 @@
+uuid: 80b06c11-9611-470b-8212-e3d11c668903
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 4WRWdJKOA4kiL1Ocpnjxm9MyCJbZZYRttiBsEkXU2Rw
+id: itinerary_item
+label: 'Itinerary item'
+icon_uuid: null
+icon_default: null
+description: 'A timed step on the funeral itinerary that is not a supplier booking.'
+behavior_plugins: {  }

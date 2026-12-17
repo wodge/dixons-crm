@@ -1,0 +1,23 @@
+uuid: e77ae3fb-6d1d-4f31-bc82-c86b3eebc2a8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_disposal
+    - node.type.funeral_case
+  module:
+    - options
+_core:
+  default_config_hash: reecItlrhDLhA7UmzoA4elFqs2d-zeI4OyidSMEGesg
+id: node.funeral_case.field_disposal
+field_name: field_disposal
+entity_type: node
+bundle: funeral_case
+label: 'Cremation or burial'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

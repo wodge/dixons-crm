@@ -1,0 +1,23 @@
+uuid: 8fdc4804-0072-423c-8f3d-0221293ac253
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: PdSpEhAT_tw5evhy9xGGN82kGih15s8Y6xJcoN1xzTg
+id: node.field_dropoff
+field_name: field_dropoff
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

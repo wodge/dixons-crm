@@ -1,0 +1,13 @@
+uuid: f7f168be-6375-4bb1-8702-f96db556f081
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: wi5gu_wpXdkncwjLkXqYiV-7D048RH1QRtoWXy3ZBLo
+id: node.inline
+label: 'Inline (inside another form)'
+description: null
+targetEntityType: node
+cache: true

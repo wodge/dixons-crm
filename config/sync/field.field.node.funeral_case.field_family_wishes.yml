@@ -1,0 +1,21 @@
+uuid: 64222623-80ee-453c-be48-e7d472753395
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_family_wishes
+    - node.type.funeral_case
+_core:
+  default_config_hash: kt8LjNoxKNJRA2NxpG97Solzm_jgPCh6t0jDOqSZJ9M
+id: node.funeral_case.field_family_wishes
+field_name: field_family_wishes
+entity_type: node
+bundle: funeral_case
+label: 'Family wishes'
+description: 'Prints on the itinerary.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

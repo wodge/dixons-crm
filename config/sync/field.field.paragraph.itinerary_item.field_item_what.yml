@@ -1,0 +1,21 @@
+uuid: bd16117a-a659-45ea-b0df-d10f584b9188
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_item_what
+    - paragraphs.paragraphs_type.itinerary_item
+_core:
+  default_config_hash: NMq52KB3act940Mlw4OowwRTXUsx1gWCJoMLAL8Qx70
+id: paragraph.itinerary_item.field_item_what
+field_name: field_item_what
+entity_type: paragraph
+bundle: itinerary_item
+label: 'What happens'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

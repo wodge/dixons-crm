@@ -1,0 +1,21 @@
+uuid: 96b4918a-5ae8-48d7-bd86-caca6407054f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_case_ref
+    - node.type.funeral_case
+_core:
+  default_config_hash: AWE-3Zd46KflpsZpBPwqbCkQX-5PHPvkSPRTmB41OtM
+id: node.funeral_case.field_case_ref
+field_name: field_case_ref
+entity_type: node
+bundle: funeral_case
+label: 'Case reference'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

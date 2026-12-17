@@ -1,0 +1,20 @@
+uuid: 00a3f139-b5c7-405d-9ae8-2e8eca0d6b5e
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: mts3Pvd2HSDQTcDRHqyROWS-DcGiMIKZI1vrVa5vs_M
+id: node.field_main_contact
+field_name: field_main_contact
+entity_type: node
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

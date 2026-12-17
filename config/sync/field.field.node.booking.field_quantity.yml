@@ -1,0 +1,27 @@
+uuid: d8f9ac8b-85f3-4dcf-80b3-c3d39e95d3c8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_quantity
+    - node.type.booking
+_core:
+  default_config_hash: miPraxJBRogEyu15E3fjTkWsW4sntVzFcbOR8lv1R8Q
+id: node.booking.field_quantity
+field_name: field_quantity
+entity_type: node
+bundle: booking
+label: Quantity
+description: 'e.g. number of limousines.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  min: 1
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

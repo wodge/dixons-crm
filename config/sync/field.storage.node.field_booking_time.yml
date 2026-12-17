@@ -1,0 +1,22 @@
+uuid: 37daa927-5ee4-4ca2-92d2-773cab427aee
+langcode: en
+status: true
+dependencies:
+  module:
+    - datetime_range
+    - node
+_core:
+  default_config_hash: E7ZQW_pHrx18C6BIhhWYVr_g1E7QM9JTYpXZr2AxMxI
+id: node.field_booking_time
+field_name: field_booking_time
+entity_type: node
+type: daterange
+settings:
+  datetime_type: datetime
+module: datetime_range
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

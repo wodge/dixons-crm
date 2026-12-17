@@ -1,0 +1,32 @@
+uuid: 2c370204-4596-4096-9feb-381057f9fade
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+_core:
+  default_config_hash: D-XTptm8iL3YKoZoaGdRlk3ls-y0ugINt_B_FLWLSxE
+id: node.field_disposal
+field_name: field_disposal
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: cremation
+      label: Cremation
+    -
+      value: burial
+      label: Burial
+    -
+      value: other
+      label: 'Other / direct'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

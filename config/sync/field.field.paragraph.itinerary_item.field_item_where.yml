@@ -1,0 +1,21 @@
+uuid: 851f9eb1-5383-49c0-8109-9cac208a32b4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_item_where
+    - paragraphs.paragraphs_type.itinerary_item
+_core:
+  default_config_hash: sLVIfhl-d-l2xly9AeLjBqxhANJE35SXY9mOo0yJaMI
+id: paragraph.itinerary_item.field_item_where
+field_name: field_item_where
+entity_type: paragraph
+bundle: itinerary_item
+label: Where
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

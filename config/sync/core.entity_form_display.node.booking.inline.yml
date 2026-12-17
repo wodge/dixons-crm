@@ -1,0 +1,125 @@
+uuid: 85f4a69c-f215-4c0a-b80b-36fc7db54b42
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_form_mode.node.inline
+    - field.field.node.booking.field_booking_status
+    - field.field.node.booking.field_booking_time
+    - field.field.node.booking.field_confirmation
+    - field.field.node.booking.field_cost
+    - field.field.node.booking.field_disbursement
+    - field.field.node.booking.field_dropoff
+    - field.field.node.booking.field_funeral
+    - field.field.node.booking.field_pickup
+    - field.field.node.booking.field_print_notes
+    - field.field.node.booking.field_quantity
+    - field.field.node.booking.field_staff_notes
+    - field.field.node.booking.field_supplier
+    - field.field.node.booking.field_supplier_ref
+    - node.type.booking
+  module:
+    - dixons_crm
+    - file
+_core:
+  default_config_hash: c03PUAm5suVbxEAb0ooBBHY-IfABYzZ65AJ_Mr3_o3A
+id: node.booking.inline
+targetEntityType: node
+bundle: booking
+mode: inline
+content:
+  field_booking_status:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_booking_time:
+    type: dixons_daterange
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_confirmation:
+    type: file_generic
+    weight: 10
+    region: content
+    settings:
+      progress_indicator: throbber
+    third_party_settings: {  }
+  field_cost:
+    type: number
+    weight: 8
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_disbursement:
+    type: boolean_checkbox
+    weight: 9
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_dropoff:
+    type: string_textfield
+    weight: 6
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_pickup:
+    type: string_textfield
+    weight: 5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_print_notes:
+    type: string_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 4
+      placeholder: ''
+    third_party_settings: {  }
+  field_quantity:
+    type: number
+    weight: 4
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_staff_notes:
+    type: string_textarea
+    weight: 12
+    region: content
+    settings:
+      rows: 4
+      placeholder: ''
+    third_party_settings: {  }
+  field_supplier:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_supplier_ref:
+    type: string_textfield
+    weight: 7
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  field_funeral: true
+  path: true
+  promote: true
+  status: true
+  sticky: true
+  title: true
+  uid: true

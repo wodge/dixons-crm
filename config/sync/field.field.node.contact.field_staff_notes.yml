@@ -1,0 +1,21 @@
+uuid: 095d8560-64be-4827-b5bb-675e8d4998aa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_staff_notes
+    - node.type.contact
+_core:
+  default_config_hash: KABO2U9SlDsaLfTw4Qr9y4-OiFZXRGlkxISTAprUkyo
+id: node.contact.field_staff_notes
+field_name: field_staff_notes
+entity_type: node
+bundle: contact
+label: 'Staff notes'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

@@ -1,0 +1,14 @@
+_core:
+  default_config_hash: 8Dt5RwcCjBWPI26uQwNdylRsMslnf_lXx8DlHKso6BQ
+langcode: en
+uuid: f6621592-6761-4b5a-bc95-711cb259fbd8
+name: 'Dixons CRM'
+mail: admin@example.com
+slogan: ''
+page:
+  403: ''
+  404: ''
+  front: /crm
+weight_select_max: 100
+default_langcode: en
+mail_notification: null

@@ -1,0 +1,31 @@
+uuid: bb845474-43f3-44e6-8d7b-7d606c5cbb67
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_supplier
+    - node.type.booking
+    - node.type.supplier
+_core:
+  default_config_hash: zLD_6eb_hgfHJmNUp0x0UxDebjrBjRdu6ynTHFYUz0g
+id: node.booking.field_supplier
+field_name: field_supplier
+entity_type: node
+bundle: booking
+label: Supplier
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      supplier: supplier
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

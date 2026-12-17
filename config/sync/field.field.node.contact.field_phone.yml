@@ -1,0 +1,23 @@
+uuid: 97a80c8f-7d8e-4068-b619-e5d5a5827cc3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_phone
+    - node.type.contact
+  module:
+    - telephone
+_core:
+  default_config_hash: xEY9x13f6KJ8n4RyyhpGC4anJrNDsHOh057xAH6hwug
+id: node.contact.field_phone
+field_name: field_phone
+entity_type: node
+bundle: contact
+label: Phone
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

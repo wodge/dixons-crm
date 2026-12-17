@@ -1,0 +1,13 @@
+uuid: 3eabf3ef-f97b-4ec5-8f5a-5cf69f4076fa
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: ntyOIR0SsX8TR7bUeUAqP0YH8sNlB3T9-Tr6CD9fjmE
+name: Supplier
+type: supplier
+description: "Anyone Dixons book: vehicles, officiants, crematoria, florists and so on. Includes Dixons' own vehicles."
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

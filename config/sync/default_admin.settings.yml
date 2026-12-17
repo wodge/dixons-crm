@@ -1,0 +1,21 @@
+_core:
+  default_config_hash: oeIBkii0Q6H6mzZD2YTleLnFdK4bGITwm3E5rei7wpI
+favicon:
+  use_default: true
+features:
+  comment_user_picture: true
+  comment_user_verification: true
+  favicon: true
+  node_user_picture: true
+logo:
+  path: 'public://Dixons Funeral Service logo.svg'
+  use_default: false
+preset_accent_color: blue
+preset_focus_color: default
+enable_dark_mode: '0'
+high_contrast_mode: false
+accent_color: ''
+focus_color: ''
+layout_density: default
+show_description_toggle: false
+show_user_theme_settings: false

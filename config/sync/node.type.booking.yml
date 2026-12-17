@@ -1,0 +1,13 @@
+uuid: f1f4468b-387f-4289-a11e-4122d29a11d1
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: AZTXbSu6yk3XRiDF7ya0ACnMwyURxid9vdjn_lpLwq8
+name: Booking
+type: booking
+description: 'One thing booked with a supplier for one funeral.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

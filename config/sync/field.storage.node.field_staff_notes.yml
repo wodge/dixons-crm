@@ -1,0 +1,21 @@
+uuid: b3f98970-0006-4950-ab08-e2091ef21b5b
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: yxw-RsBPi06fQ536D6xIKGH7N925VJT2_cp2N7O_tiA
+id: node.field_staff_notes
+field_name: field_staff_notes
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,21 @@
+uuid: 13a93b33-8bab-47bd-988a-6b0d90b4447d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: mLqKGoe-ED2duMxGm-EOHULkvyErqDR22WYs2MnYOSM
+id: node.field_contacts
+field_name: field_contacts
+entity_type: node
+type: entity_reference
+settings:
+  target_type: node
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

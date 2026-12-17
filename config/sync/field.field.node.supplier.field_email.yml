@@ -1,0 +1,21 @@
+uuid: aadfe279-437c-4482-8a45-5e491f0848aa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_email
+    - node.type.supplier
+_core:
+  default_config_hash: cPmER118PCD6kx-Qy6l2uWHwabjTUUh4VQzsO7WIaf0
+id: node.supplier.field_email
+field_name: field_email
+entity_type: node
+bundle: supplier
+label: Email
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

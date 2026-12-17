@@ -1,0 +1,29 @@
+uuid: 77abfab3-5f76-45a1-9a8c-e6491c6cf9ff
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_attachments
+    - node.type.funeral_case
+  module:
+    - file
+_core:
+  default_config_hash: 5JASuBsTVr6j6uEW8Kg30zs8QMr3i0rqlxmhFV7dmlQ
+id: node.funeral_case.field_attachments
+field_name: field_attachments
+entity_type: node
+bundle: funeral_case
+label: Documents
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: 'crm/docs/[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'pdf doc docx odt rtf txt jpg jpeg png'
+  max_filesize: ''
+  description_field: true
+field_type: file

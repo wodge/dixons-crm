@@ -1,0 +1,21 @@
+uuid: 9361ac61-de56-4cf8-917e-d96419d4abbc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_email
+    - node.type.contact
+_core:
+  default_config_hash: 8LZKUf90xnM3M14j2_YKRXzXV6yojHB34n-UnAJVGrQ
+id: node.contact.field_email
+field_name: field_email
+entity_type: node
+bundle: contact
+label: Email
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

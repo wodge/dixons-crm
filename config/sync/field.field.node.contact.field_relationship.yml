@@ -1,0 +1,21 @@
+uuid: dc4a80bf-e4ce-4b89-a2dd-0c3c0cd44585
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_relationship
+    - node.type.contact
+_core:
+  default_config_hash: ng7YzazpfxIJhvW6THjOuSydnuyr0RIgjQ34EJLqI48
+id: node.contact.field_relationship
+field_name: field_relationship
+entity_type: node
+bundle: contact
+label: 'Relationship to the deceased'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

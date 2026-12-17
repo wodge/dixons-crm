@@ -1,0 +1,13 @@
+uuid: 2bfabefe-e76c-4fbb-9981-25e44169994b
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: H2j-ho5y314e4zs8XeIfwziF8S0MdqHI6jr513RKY5s
+name: Funeral
+type: funeral_case
+description: 'A funeral being arranged: the deceased, family contacts, itinerary and attachments.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

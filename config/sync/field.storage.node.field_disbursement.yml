@@ -1,0 +1,20 @@
+uuid: 614477a3-f6a0-4da8-90b0-85c5227dcef3
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: iHBM0fE-cD0QV-ewH9Bl7UhOR9ZxUpqJG9YRLxLgZuY
+id: node.field_disbursement
+field_name: field_disbursement
+entity_type: node
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

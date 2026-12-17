@@ -1,0 +1,21 @@
+uuid: 7ae91d64-ddaf-4949-ab09-21a4f8a9fdea
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_address
+    - node.type.supplier
+_core:
+  default_config_hash: OB8SjVwXIutiQPm0dxaBIc7AULcnr3FlxbPZg5QvmYo
+id: node.supplier.field_address
+field_name: field_address
+entity_type: node
+bundle: supplier
+label: Address
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

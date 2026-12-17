@@ -1,0 +1,23 @@
+uuid: c5ad6c9f-fdd3-4d8f-9c2a-a05c8a40a008
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_phone_alt
+    - node.type.contact
+  module:
+    - telephone
+_core:
+  default_config_hash: HUZSmFIGHEom4Wh2ZJkSF-h2KmlE9ZeTVcYqrPsZcXA
+id: node.contact.field_phone_alt
+field_name: field_phone_alt
+entity_type: node
+bundle: contact
+label: 'Other phone'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

@@ -1,0 +1,23 @@
+uuid: 04450d21-ea4b-4bbd-a8f4-37abbdacf5fd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_disbursement
+    - node.type.booking
+_core:
+  default_config_hash: E7PIPDtxuFzSUHZfvffCt-j-R4UR2SJERziKaLKjUQc
+id: node.booking.field_disbursement
+field_name: field_disbursement
+entity_type: node
+bundle: booking
+label: 'Disbursement (recharged to family)'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

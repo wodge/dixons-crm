@@ -1,0 +1,22 @@
+uuid: a39b2c3d-1b25-41b1-b927-2dbac639c64a
+langcode: en
+status: true
+dependencies:
+  module:
+    - datetime
+    - node
+_core:
+  default_config_hash: SQIMtB2C0XtSBKxo_riubnkV6I2zeixIqGsEvOK9vZ0
+id: node.field_date_of_birth
+field_name: field_date_of_birth
+entity_type: node
+type: datetime
+settings:
+  datetime_type: date
+module: datetime
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

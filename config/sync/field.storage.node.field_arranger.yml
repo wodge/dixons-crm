@@ -1,0 +1,22 @@
+uuid: d4a6ca66-7ceb-4360-9c40-c1e87da15b01
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - user
+_core:
+  default_config_hash: CqilLUScBkOg4IAef8H68Fs99qBzY2w0_pqeTVub2rE
+id: node.field_arranger
+field_name: field_arranger
+entity_type: node
+type: entity_reference
+settings:
+  target_type: user
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

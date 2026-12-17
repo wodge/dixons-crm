@@ -1,0 +1,24 @@
+uuid: eb91ebd8-abbd-41f5-9767-6b5492d1ace7
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.supplier
+_core:
+  default_config_hash: PPrkTx7kYKlA37F3sHGEeQrhLb1t1W7uxoQTEKyMNR0
+id: node.supplier.promote
+field_name: promote
+entity_type: node
+bundle: supplier
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

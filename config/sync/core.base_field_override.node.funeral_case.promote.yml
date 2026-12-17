@@ -1,0 +1,24 @@
+uuid: e94e1d9f-1c3d-4be5-95f4-89fac146dfc2
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.funeral_case
+_core:
+  default_config_hash: _HZFVfAho5PzuzS_zkxgY6-Tq7lU_-MQhw7l7-cL158
+id: node.funeral_case.promote
+field_name: promote
+entity_type: node
+bundle: funeral_case
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

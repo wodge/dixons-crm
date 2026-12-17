@@ -1,0 +1,32 @@
+uuid: ed53d982-4969-4d42-9267-7297a762ca31
+langcode: en
+status: true
+dependencies:
+  module:
+    - file
+    - image
+    - node
+_core:
+  default_config_hash: 7qqBLHuw6xrvI9h1Wh-D40JEAQgqXhp1iGRT-SJKtWE
+id: node.field_photos
+field_name: field_photos
+entity_type: node
+type: image
+settings:
+  target_type: file
+  display_field: false
+  display_default: false
+  uri_scheme: private
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+module: image
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

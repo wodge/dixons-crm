@@ -1,0 +1,142 @@
+uuid: fad56440-28e2-4290-b635-c4b0ba07efec
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.booking.field_booking_status
+    - field.field.node.booking.field_booking_time
+    - field.field.node.booking.field_confirmation
+    - field.field.node.booking.field_cost
+    - field.field.node.booking.field_disbursement
+    - field.field.node.booking.field_dropoff
+    - field.field.node.booking.field_funeral
+    - field.field.node.booking.field_pickup
+    - field.field.node.booking.field_print_notes
+    - field.field.node.booking.field_quantity
+    - field.field.node.booking.field_staff_notes
+    - field.field.node.booking.field_supplier
+    - field.field.node.booking.field_supplier_ref
+    - node.type.booking
+  module:
+    - datetime_range
+    - file
+    - options
+    - user
+_core:
+  default_config_hash: bbGEjER8Ez3O3cvl6bceHZMJ3AvTzIt1cf5bYvwJqLA
+id: node.booking.default
+targetEntityType: node
+bundle: booking
+mode: default
+content:
+  field_booking_status:
+    type: list_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_booking_time:
+    type: daterange_default
+    label: inline
+    settings:
+      timezone_override: ''
+      format_type: medium
+      separator: to
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_confirmation:
+    type: file_default
+    label: above
+    settings:
+      use_description_as_link_text: true
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_cost:
+    type: number_decimal
+    label: inline
+    settings:
+      thousand_separator: ','
+      decimal_separator: .
+      scale: 2
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_disbursement:
+    type: boolean
+    label: inline
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_dropoff:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_funeral:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_pickup:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_print_notes:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_quantity:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_staff_notes:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_supplier:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_supplier_ref:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 8
+    region: content
+hidden:
+  links: true

@@ -1,0 +1,23 @@
+uuid: 279e4706-cdcf-423e-b78f-a1b34e199ca1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_date_of_death
+    - node.type.funeral_case
+  module:
+    - datetime
+_core:
+  default_config_hash: cFACuzrS6QuoLlqBsnlTMopGiQzfB2YobdUvkuRb8K0
+id: node.funeral_case.field_date_of_death
+field_name: field_date_of_death
+entity_type: node
+bundle: funeral_case
+label: 'Date of death'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

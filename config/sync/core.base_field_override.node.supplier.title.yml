@@ -1,0 +1,20 @@
+uuid: 37705b7a-7175-496c-808c-913af6f2841e
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.supplier
+_core:
+  default_config_hash: '-4Bm0Hb8Odgpz-M8Tupif8-xIeBB7nO4MtjoNF5kArA'
+id: node.supplier.title
+field_name: title
+entity_type: node
+bundle: supplier
+label: 'Supplier name'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

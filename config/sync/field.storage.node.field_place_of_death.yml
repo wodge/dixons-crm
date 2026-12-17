@@ -1,0 +1,23 @@
+uuid: 2aae93fa-3342-41ca-8f49-aaf2bef30fb3
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: FO6cjjTJpKz1P68uqOTgddbltG-CbuwBep7m7nGY4W0
+id: node.field_place_of_death
+field_name: field_place_of_death
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,35 @@
+uuid: 2be65655-9414-4d87-b42c-a50a11c6bad2
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+_core:
+  default_config_hash: FlgroVdUNQXgOrBTchHFi2xTxYm9P1S-yjQKbLYtZcw
+id: node.field_booking_status
+field_name: field_booking_status
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: requested
+      label: Requested
+    -
+      value: provisional
+      label: Provisional
+    -
+      value: confirmed
+      label: Confirmed
+    -
+      value: cancelled
+      label: Cancelled
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

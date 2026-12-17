@@ -1,0 +1,21 @@
+uuid: d659b311-4055-4eb0-8d4b-891a3bdc160f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_address
+    - node.type.contact
+_core:
+  default_config_hash: 2DgiVz7Y7Qxqz9lyynezWw4iILTNeyAXpWIJytp8-Rw
+id: node.contact.field_address
+field_name: field_address
+entity_type: node
+bundle: contact
+label: Address
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

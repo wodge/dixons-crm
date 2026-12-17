@@ -1,0 +1,21 @@
+uuid: c1fc1bc2-4c1a-4151-a063-c38fba030d5d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: TrrmE_v90SxxOdlBhE5fyE_4i4iPtvXdgKTkhE95khA
+id: node.field_booking_notes
+field_name: field_booking_notes
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

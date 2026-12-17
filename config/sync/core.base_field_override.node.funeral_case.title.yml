@@ -1,0 +1,20 @@
+uuid: f1272fed-f60c-4c5d-86b0-f27c34cf092b
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.funeral_case
+_core:
+  default_config_hash: XETeDqyU2dLPwoYM7y0gYthtdD6uefPrW21EtvP2tiw
+id: node.funeral_case.title
+field_name: title
+entity_type: node
+bundle: funeral_case
+label: 'Name of the deceased'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

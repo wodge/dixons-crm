@@ -1,0 +1,23 @@
+uuid: 8e483b92-a4d1-4dbc-ab93-c7fefea84a04
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: dicrX-2BR5V5iC-Ii2zzyV4dcWUKvnrokZg3YZ1u3OY
+id: node.field_case_ref
+field_name: field_case_ref
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

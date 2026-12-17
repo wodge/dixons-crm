@@ -1,0 +1,13 @@
+uuid: 5498e9ca-ed81-458c-941b-2f1a051be65c
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: z5y0LblS545Q1Jwgf09ESn-_OintAaPASS3caG_hHKI
+name: Contact
+type: contact
+description: 'A family member or other person connected to a funeral.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

@@ -1,0 +1,21 @@
+uuid: 42077b30-679b-46a4-a43f-3b62a189505c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_staff_notes
+    - node.type.funeral_case
+_core:
+  default_config_hash: quqmM5N61hYsjA5A1ldi_kkQE-Y4E6Nujn4zQVbmnpI
+id: node.funeral_case.field_staff_notes
+field_name: field_staff_notes
+entity_type: node
+bundle: funeral_case
+label: 'Staff notes'
+description: 'Internal only. Never printed.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

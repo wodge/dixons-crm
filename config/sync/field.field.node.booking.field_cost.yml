@@ -1,0 +1,25 @@
+uuid: d6e38189-d6cd-4640-940b-aac7d6fe9395
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_cost
+    - node.type.booking
+_core:
+  default_config_hash: ecj2oOgUPSM30hC2yydpB_DEEkn3Iqx_BSSaThJ7Arw
+id: node.booking.field_cost
+field_name: field_cost
+entity_type: node
+bundle: booking
+label: Cost
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: £
+  suffix: ''
+field_type: decimal

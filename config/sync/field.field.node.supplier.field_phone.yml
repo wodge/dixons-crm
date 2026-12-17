@@ -1,0 +1,23 @@
+uuid: 54bd0c7c-4dbc-42d9-87bd-6efe238dbdb5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_phone
+    - node.type.supplier
+  module:
+    - telephone
+_core:
+  default_config_hash: Jnt-_8js10RYtugWH5dxWWA4d_-BqTMyiXaDkjx9mM0
+id: node.supplier.field_phone
+field_name: field_phone
+entity_type: node
+bundle: supplier
+label: Phone
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

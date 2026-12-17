@@ -1,0 +1,21 @@
+uuid: b2f06c53-11f0-41e8-ae05-218336f8abdc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_staff_notes
+    - node.type.booking
+_core:
+  default_config_hash: guCc6T55hiG869oWAorc_Eavo5JoT6gTR0mVYy8Xd10
+id: node.booking.field_staff_notes
+field_name: field_staff_notes
+entity_type: node
+bundle: booking
+label: 'Staff notes'
+description: 'Internal only. Never printed.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

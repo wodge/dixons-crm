@@ -1,0 +1,20 @@
+uuid: eb6be606-4f4f-466f-a969-4695e77cd182
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.contact
+_core:
+  default_config_hash: 3MU98xYfuNNhap15puRyll0NFhxCPzxCEI-Th8VhboM
+id: node.contact.title
+field_name: title
+entity_type: node
+bundle: contact
+label: 'Full name'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
